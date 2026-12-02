@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://asturalex.github.io/simulador-v20/sitemap.xml
