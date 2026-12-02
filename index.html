@@ -3,7 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Simulador SINAMICS V20</title>
+<title>Simulador variador SINAMICS V20 online gratis – prácticas de automatización</title>
+<meta name="description" content="Simulador online y gratuito de un variador de frecuencia tipo SINAMICS V20: panel BOP, parámetros, macros Cn001–Cn011, cableado de bornas, PLC simulado, motor y prácticas de automatización industrial.">
+<meta name="author" content="AsturAlex">
+<link rel="canonical" href="https://asturalex.github.io/simulador-v20/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Simulador variador SINAMICS V20 online gratis – prácticas de automatización">
+<meta property="og:description" content="Simulador online y gratuito de un variador de frecuencia tipo SINAMICS V20: panel BOP, parámetros, macros Cn001–Cn011, cableado de bornas, PLC simulado, motor y prácticas de automatización industrial.">
+<meta property="og:url" content="https://asturalex.github.io/simulador-v20/">
 <style>
 :root{
   --bg:#e9edf1; --panel:#ffffff; --ink:#1c2530; --mute:#5b6773; --line:#d3dae1; --accent:#00838f; --accent2:#006b75;
@@ -430,6 +438,65 @@ AQ0 = AI0 * 0.5 + 2         // aritmética + - * /  y comparaciones &gt; &lt; =<
   </div>
 </div>
 <div id="toast" class="toast" hidden></div>
+
+<style>
+.seo-info{max-width:960px;margin:28px auto 0;padding:24px 16px 32px;color:var(--ink);line-height:1.55}
+.seo-info h1{font-size:24px;margin:0 0 10px}
+.seo-info h2{font-size:19px;margin:26px 0 8px;color:var(--accent2)}
+.seo-info h3{font-size:15px;margin:16px 0 4px}
+.seo-info p{margin:6px 0}
+.seo-info ul,.seo-info ol{margin:6px 0;padding-left:22px}
+.seo-info code{background:#f1f4f7;border:1px solid var(--line);border-radius:4px;padding:0 4px;font-size:13px}
+.seo-info .aviso{background:#fff8e6;border:1px solid #f0d58c;border-radius:8px;padding:12px 14px;margin-top:26px}
+.seo-info .copy{margin-top:16px;color:var(--mute);font-size:13px;text-align:center}
+</style>
+<section class="seo-info" id="informacion">
+  <h1>Simulador de variador de frecuencia SINAMICS V20 online</h1>
+  <p>Este simulador gratuito sirve para practicar la configuración de un variador de frecuencia tipo SINAMICS V20 sin tener el equipo delante. Funciona en el navegador (Chrome o Edge), no hay que instalar nada y está pensado para alumnos de automatización y robótica industrial, electricidad y mantenimiento que quieren repasar en casa lo que se ve en clase.</p>
+
+  <h2>Qué puedes hacer con el simulador</h2>
+  <ul>
+    <li><b>Panel BOP:</b> pantalla, teclas OK, flechas, M, Run y Stop, menús de parámetros, puesta en marcha rápida (SETUP) y macros de conexión Cn001 a Cn011.</li>
+    <li><b>Parámetros:</b> tabla editable con nivel de acceso P0003, restricciones de P0010 (datos de motor, puesta en marcha y reset de fábrica) y ayuda de cada parámetro.</li>
+    <li><b>Cableado interactivo:</b> bornas de entradas digitales, analógicas y relés, pulsadores NA y NC, selectores, potenciómetros, lámparas, medidor analógico y un PLC simulado. Los cables se colorean según su tensión y se avisa de los cortocircuitos.</li>
+    <li><b>Motor y carga:</b> ventilador, cinta, bomba y volante de inercia, conexión estrella o triángulo, rampas de aceleración y deceleración, corriente, tensión del circuito intermedio, fallos y alarmas.</li>
+    <li><b>Gráficas en tiempo real</b> de frecuencia, corriente y tensión Vdc.</li>
+    <li><b>Ejemplos y prácticas precargadas</b>, con botón para comprobar la solución, y guardado de la configuración en un archivo JSON.</li>
+  </ul>
+
+  <h2>Prácticas incluidas</h2>
+  <ol>
+    <li>Marcha y frecuencia desde la consola.</li>
+    <li>ON/OFF e inversión por bornas, frecuencia desde la consola.</li>
+    <li>OFF, giro derecha y giro izquierda (control a 3 hilos).</li>
+    <li>ON/OFF y tres velocidades fijas (selección directa).</li>
+    <li>Marcha desde la consola y 16 velocidades fijas en binario.</li>
+    <li>ON/OFF, inversión y subir/bajar con el potenciómetro motorizado (MOP) por bornas.</li>
+    <li>ON/OFF e inversión por bornas, consigna con potenciómetro.</li>
+    <li>ON/OFF, potenciómetro o dos velocidades fijas.</li>
+    <li>Marcha, paro y cambio de sentido desde el PLC.</li>
+  </ol>
+  <p>Abre el botón <b>🎓 Prácticas</b> en la parte superior para cargar el enunciado y comprobar tu montaje.</p>
+
+  <h2>Preguntas frecuentes</h2>
+  <h3>¿Cómo se configura el V20 para control a 3 hilos?</h3>
+  <p>Con las bornas como fuente de órdenes (<code>P0700 = 2</code>) y <code>P0727 = 2</code>, las entradas se reinterpretan: <code>P0701 = 1</code> es el STOP (se cablea con un pulsador NC), <code>P0702 = 2</code> es el impulso de giro a derechas y <code>P0703 = 12</code> el impulso de giro a izquierdas. Es la misma idea que la macro Cn007. Un error típico es cablear el STOP con un pulsador NA: entonces el motor nunca arranca.</p>
+  <h3>¿Cómo se hace un reset de fábrica?</h3>
+  <p>Se pone <code>P0010 = 30</code> y después <code>P0970 = 1</code>. El variador vuelve a los valores por defecto.</p>
+  <h3>¿Por qué no me deja cambiar los datos del motor?</h3>
+  <p>Los datos de placa del motor (tensión, corriente, potencia, frecuencia y velocidad nominales) solo se pueden cambiar con <code>P0010 = 1</code> (puesta en marcha rápida). Al terminar hay que volver a dejar <code>P0010 = 0</code> para poder arrancar.</p>
+  <h3>¿Para qué sirven las macros de conexión Cn?</h3>
+  <p>Cargan de una vez los ajustes de bornas para un caso típico: control desde el BOP, por entradas digitales, velocidades fijas, consigna analógica, 2 o 3 hilos, etc. Se eligen en el menú de puesta en marcha del panel.</p>
+  <h3>¿El motor no arranca aunque doy la orden de marcha?</h3>
+  <p>Revisa que no haya un fallo activo, que OFF2 y OFF3 tengan 24 V (son activos a nivel bajo) y que, tras un fallo, un OFF2 o el encendido, hayas quitado la orden ON y la hayas vuelto a dar.</p>
+  <h3>¿Necesito instalar algo o tener internet?</h3>
+  <p>No. Basta con abrir esta página en Chrome o Edge, también desde el ordenador del aula.</p>
+
+  <div class="aviso">
+    <b>Aviso:</b> proyecto educativo no oficial. No está afiliado, patrocinado ni respaldado por Siemens AG. SIEMENS y SINAMICS son marcas registradas de Siemens AG. El comportamiento del simulador es aproximado: para trabajar con un equipo real, consulta siempre el manual oficial del fabricante.
+  </div>
+  <p class="copy">© 2026 AsturAlex. Todos los derechos reservados.</p>
+</section>
 
 <script>
 "use strict";
