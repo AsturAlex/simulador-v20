@@ -259,7 +259,7 @@ a.hl{color:#2f6db3}
 </head>
 <body>
 <header class="top">
-  <div class="brand"><b>Simulador SINAMICS V20</b><span class="ver">versión 10.1 · uso didáctico</span></div>
+  <div class="brand"><b>Simulador SINAMICS V20</b><span class="ver">versión 11 · uso didáctico</span></div>
   <nav class="maintabs" id="mainTabs">
     <button data-main="mesa" class="on">🛠 Mesa de trabajo</button>
     <button data-main="datos">📋 Parámetros y estado</button>
@@ -297,6 +297,7 @@ a.hl{color:#2f6db3}
         <button class="mini" data-add="fc" title="Final de carrera NA (13-14). Con el montacargas lo acciona la cabina">Final de carrera</button>
         <button class="mini" data-add="wsens" title="Célula de carga con convertidor: 24 V de alimentación, salida 0…10 V = 0…8000 g">Sensor de peso</button>
         <span class="sep"></span>
+        <label class="chk small" title="Los cables van en ángulo recto y esquivan los componentes, como en una bandeja"><input type="checkbox" id="chkOrtho"> Cables en bandeja</label>
         <button class="mini warn" id="btnDelWire" disabled>Borrar cable</button>
         <button class="mini warn" id="btnClearWires">Borrar todo</button>
       </div>
@@ -560,6 +561,7 @@ AQ0 = AI0 * 0.5 + 2         // aritmética + - * /  y comparaciones &gt; &lt; =<
     <li><b>Motor y carga:</b> ventilador, cinta, bomba y volante de inercia, conexión estrella o triángulo, rampas de aceleración y deceleración, corriente, tensión del circuito intermedio, fallos y alarmas.</li>
     <li><b>PLC S7-1200 programable en KOP (ladder)</b> al estilo TIA Portal: tabla de variables PLC, segmentos con contactos, bobinas, flancos, temporizadores TON/TOF/TP, contadores, comparadores, MOVE, NORM_X/SCALE_X, carga en la CPU, RUN/STOP y observación online. Incluye una pantalla HMI tipo KTP700 con botones, pilotos y valores.</li>
     <li><b>Montacargas</b> con finales de carrera que acciona la cabina, sensor de peso 0…10 V y el ejemplo completo de un reto de clase (S7-1200 + HMI + V20).</li>
+    <li><b>Cables en bandeja:</b> los cables se colocan solos en ángulo recto esquivando los componentes.</li>
     <li><b>Gráficas en tiempo real</b> de frecuencia, corriente y tensión Vdc.</li>
     <li><b>Ejemplos y prácticas precargadas</b>, con botón para comprobar la solución, y guardado de la configuración en un archivo JSON.</li>
   </ul>
@@ -2890,11 +2892,13 @@ function S7_PROG_MONTACARGAS() {
       KT('V20_45Hz', 'Bool', '%Q0.3', 'DI4 del V20: frecuencia fija 2 = P1002 (P0704 = 16)'),
       KT('PV', 'Bool', '%Q0.5', 'Piloto verde: subiendo'),
       KT('PR', 'Bool', '%Q0.6', 'Piloto rojo: bajando'),
-      KT('Subiendo', 'Bool', '%M0.0', 'Memoria de subida'),
-      KT('Bajando', 'Bool', '%M0.1', 'Memoria de bajada'),
+      KT('Subiendo', 'Bool', '%M0.0', 'Biestable SR de subida'),
+      KT('Bajando', 'Bool', '%M0.1', 'Biestable SR de bajada'),
       KT('Marcha', 'Bool', '%M0.2', 'Subiendo o bajando'),
       KT('Rapido', 'Bool', '%M0.3', 'Han pasado 5 s: 45 Hz'),
       KT('PesoOK', 'Bool', '%M0.4', 'Peso < 6000 g'),
+      KT('Paro_Subir', 'Bool', '%M1.0', 'Reset del biestable de subida'),
+      KT('Paro_Bajar', 'Bool', '%M1.1', 'Reset del biestable de bajada'),
       KT('HMI_Subir', 'Bool', '%M10.0', 'Botón SUBIR de la HMI'),
       KT('HMI_Bajar', 'Bool', '%M10.1', 'Botón BAJAR de la HMI'),
       KT('HMI_Paro', 'Bool', '%M10.2', 'Botón PARO de la HMI'),
@@ -2910,18 +2914,24 @@ function S7_PROG_MONTACARGAS() {
       KNET('Peso permitido', 'Solo funciona si el peso es menor de 6000 g', 1, [
         [0, 0, KC('CMP', null, { op: '<', dt: 'Int', p: { IN1: '"Peso_g"', IN2: '6000' } })]
       ].concat(KWIRE(0, 1, 5), [[0, 6, KC('COIL', '"PesoOK"')]])),
-      KNET('Subir', 'PS1, PS2 o la HMI. Se para con PP, HMI_Paro o FC2. No sube si está bajando.', 4, [
-        [0, 0, KC('NO', '"PS1"')], [1, 0, KC('NO', '"PS2"')], [2, 0, KC('NO', '"HMI_Subir"')], [3, 0, KC('NO', '"Subiendo"')],
-        [0, 1, KC('NO', '"PesoOK"')], [3, 1, KC('W')],
-        [0, 2, KC('NO', '"PP"')], [0, 3, KC('NC', '"HMI_Paro"')], [0, 4, KC('NC', '"FC2"')], [0, 5, KC('NC', '"Bajando"')],
-        [0, 6, KC('COIL', '"Subiendo"')]
-      ], ['0,1', '1,1', '0,2', '1,2', '2,2']),
-      KNET('Bajar', 'PB1, PB2 o la HMI. Se para con PP, HMI_Paro o FC1. No baja si está subiendo.', 4, [
-        [0, 0, KC('NO', '"PB1"')], [1, 0, KC('NO', '"PB2"')], [2, 0, KC('NO', '"HMI_Bajar"')], [3, 0, KC('NO', '"Bajando"')],
-        [0, 1, KC('NO', '"PesoOK"')], [3, 1, KC('W')],
-        [0, 2, KC('NO', '"PP"')], [0, 3, KC('NC', '"HMI_Paro"')], [0, 4, KC('NC', '"FC1"')], [0, 5, KC('NC', '"Subiendo"')],
-        [0, 6, KC('COIL', '"Bajando"')]
-      ], ['0,1', '1,1', '0,2', '1,2', '2,2']),
+      KNET('Condiciones de paro de la subida', 'Paro_Subir = PP pulsado (I0.0 a 0) o PARO de la HMI o FC2 (arriba)', 3, [
+        [0, 0, KC('NC', '"PP"')], [1, 0, KC('NO', '"HMI_Paro"')], [2, 0, KC('NO', '"FC2"')],
+        [0, 6, KC('COIL', '"Paro_Subir"')]
+      ].concat(KWIRE(0, 1, 5)), ['0,1', '1,1']),
+      KNET('Condiciones de paro de la bajada', 'Paro_Bajar = PP pulsado o PARO de la HMI o FC1 (abajo)', 3, [
+        [0, 0, KC('NC', '"PP"')], [1, 0, KC('NO', '"HMI_Paro"')], [2, 0, KC('NO', '"FC1"')],
+        [0, 6, KC('COIL', '"Paro_Bajar"')]
+      ].concat(KWIRE(0, 1, 5)), ['0,1', '1,1']),
+      KNET('Subir (biestable SR)', 'S: PS1, PS2 o HMI con peso correcto y sin estar bajando. R1: Paro_Subir (el SR da prioridad al reset).', 3, [
+        [0, 0, KC('NO', '"PS1"')], [1, 0, KC('NO', '"PS2"')], [2, 0, KC('NO', '"HMI_Subir"')],
+        [0, 1, KC('NO', '"PesoOK"')], [0, 2, KC('NC', '"Bajando"')],
+        [0, 3, KC('SR', '"Subiendo"', { p: { R1: '"Paro_Subir"' } })]
+      ], ['0,1', '1,1']),
+      KNET('Bajar (biestable SR)', 'S: PB1, PB2 o HMI con peso correcto y sin estar subiendo. R1: Paro_Bajar.', 3, [
+        [0, 0, KC('NO', '"PB1"')], [1, 0, KC('NO', '"PB2"')], [2, 0, KC('NO', '"HMI_Bajar"')],
+        [0, 1, KC('NO', '"PesoOK"')], [0, 2, KC('NC', '"Subiendo"')],
+        [0, 3, KC('SR', '"Bajando"', { p: { R1: '"Paro_Bajar"' } })]
+      ], ['0,1', '1,1']),
       KNET('Tiempo a 20 Hz antes de pasar a 45 Hz', 'T1 (subida) y T2 (bajada): 5 s a 20 Hz y después 45 Hz. Las rampas las hace el V20 (P1120/P1121).', 4, [
         [0, 0, KC('NO', '"Subiendo"')], [0, 1, KC('TON', null, { inst: 'T1', p: { PT: 'T#5s', ET: '' } })],
         [1, 0, KC('NO', '"Bajando"')], [1, 1, KC('TON', null, { inst: 'T2', p: { PT: 'T#5s', ET: '' } })],
@@ -2986,6 +2996,146 @@ function RETO_MONTACARGAS_CIRC() {
   return { comps: comps, wires: w };
 }
 var RETO_PARAMS = [['P0003', 3], ['P0700', 2], ['P1000', 3], ['P0701', 1], ['P0702', 2], ['P0703', 15], ['P0704', 16], ['P1016', 1], ['P1001', 20], ['P1002', 45], ['P1120', 2], ['P1121', 2]];
+
+// ============================================================
+//  ENRUTADO DE CABLES EN ÁNGULO RECTO (como en bandejas y canaletas)
+//  A* sobre una rejilla: esquiva los componentes, penaliza las curvas
+//  y separa los cables que irían por el mismo sitio.
+// ============================================================
+var ROUTE = { G: 10, turn: 6, busy: 4, near: 1, stub: 14 };
+
+// obst: [{x,y,w,h}]  wires: [{a:{x,y,dx,dy}, b:{x,y,dx,dy}}]  world: {w,h}
+// devuelve, para cada cable, la lista de puntos (o null si no hay camino)
+function routeWires(obst, wires, world) {
+  var G = ROUTE.G, W = Math.ceil(world.w / G) + 1, H = Math.ceil(world.h / G) + 1, N = W * H;
+  var block = new Uint8Array(N), near = new Uint8Array(N), used = new Uint16Array(N);
+  obst.forEach(function (o) {
+    var x0 = Math.max(0, Math.floor(o.x / G)), x1 = Math.min(W - 1, Math.ceil((o.x + o.w) / G)), y0 = Math.max(0, Math.floor(o.y / G)), y1 = Math.min(H - 1, Math.ceil((o.y + o.h) / G));
+    for (var y = y0; y <= y1; y++) for (var x = x0; x <= x1; x++) block[y * W + x] = 1;
+    for (y = Math.max(0, y0 - 1); y <= Math.min(H - 1, y1 + 1); y++) for (x = Math.max(0, x0 - 1); x <= Math.min(W - 1, x1 + 1); x++) near[y * W + x] = 1;
+  });
+  var DX = [1, 0, -1, 0], DY = [0, 1, 0, -1];
+  function dirOf(dx, dy) { return dx > 0 ? 0 : dy > 0 ? 1 : dx < 0 ? 2 : 3; }
+  // punto de salida: desde la borna, en su dirección, hasta una celda libre
+  function exitCell(t) {
+    var gx = Math.round(t.x / G), gy = Math.round(t.y / G), dx = t.dx || 0, dy = t.dy || (dx ? 0 : 1);
+    var k = 0, cx = gx, cy = gy, s = Math.round(ROUTE.stub / G);
+    while (k < 80) {
+      cx = gx + dx * (k + s); cy = gy + dy * (k + s);
+      if (cx < 0 || cy < 0 || cx >= W || cy >= H) { cx = Math.max(0, Math.min(W - 1, cx)); cy = Math.max(0, Math.min(H - 1, cy)); break; }
+      if (!block[cy * W + cx]) break;
+      k++;
+    }
+    return { x: cx, y: cy, d: dirOf(dx, dy) };
+  }
+  // montículo binario para A*
+  function Heap() { this.k = []; this.v = []; }
+  Heap.prototype.push = function (key, val) {
+    var k = this.k, v = this.v, i = k.length; k.push(key); v.push(val);
+    while (i > 0) { var p = (i - 1) >> 1; if (k[p] <= key) break; k[i] = k[p]; v[i] = v[p]; i = p; }
+    k[i] = key; v[i] = val;
+  };
+  Heap.prototype.pop = function () {
+    var k = this.k, v = this.v, top = v[0], lk = k.pop(), lv = v.pop(), n = k.length;
+    if (n) {
+      var i = 0;
+      while (true) { var l = 2 * i + 1, r = l + 1, m = i, mk = lk; if (l < n && k[l] < mk) { m = l; mk = k[l]; } if (r < n && k[r] < mk) { m = r; mk = k[r]; } if (m === i) break; k[i] = k[m]; v[i] = v[m]; i = m; }
+      k[i] = lk; v[i] = lv;
+    }
+    return top;
+  };
+  Heap.prototype.size = function () { return this.k.length; };
+  var cost = new Float32Array(N * 4), from = new Int32Array(N * 4), stamp = new Uint32Array(N * 4), run = 0;
+  function search(s, e) {
+    run++;
+    var heap = new Heap(), endD = (e.d + 2) % 4;      // se llega a la borna final en sentido contrario a su salida
+    var st0 = (s.y * W + s.x) * 4 + s.d;
+    cost[st0] = 0; from[st0] = -1; stamp[st0] = run;
+    heap.push(Math.abs(s.x - e.x) + Math.abs(s.y - e.y), st0);
+    var guard = 0, ex = e.x, ey = e.y;
+    while (heap.size() && guard++ < 400000) {
+      var cur = heap.pop(), cell = cur >> 2, d = cur & 3, cx = cell % W, cy = (cell - cx) / W, c0 = cost[cur];
+      if (cx === ex && cy === ey) {
+        var path = [], q = cur;
+        while (q >= 0) { var cc = q >> 2; path.push([cc % W, (cc - cc % W) / W]); q = from[q]; }
+        return path.reverse();
+      }
+      for (var nd = 0; nd < 4; nd++) {
+        if (nd === (d + 2) % 4) continue;
+        var nx = cx + DX[nd], ny = cy + DY[nd];
+        if (nx < 0 || ny < 0 || nx >= W || ny >= H) continue;
+        var ncell = ny * W + nx;
+        if (block[ncell] && !(nx === ex && ny === ey)) continue;
+        var c = c0 + 1 + (nd !== d ? ROUTE.turn : 0) + used[ncell] * ROUTE.busy + near[ncell] * ROUTE.near;
+        if (nx === ex && ny === ey && nd !== endD && endD !== undefined) c += ROUTE.turn;
+        var ns = ncell * 4 + nd;
+        if (stamp[ns] === run && cost[ns] <= c) continue;
+        stamp[ns] = run; cost[ns] = c; from[ns] = cur;
+        heap.push(c + Math.abs(nx - ex) + Math.abs(ny - ey), ns);
+      }
+    }
+    return null;
+  }
+  // primero los cables largos: los cortos se acomodan alrededor
+  var order = wires.map(function (w, i) { return i; }).sort(function (i, j) {
+    var a = wires[i], b = wires[j];
+    return (Math.abs(b.a.x - b.b.x) + Math.abs(b.a.y - b.b.y)) - (Math.abs(a.a.x - a.b.x) + Math.abs(a.a.y - a.b.y));
+  });
+  var out = [];
+  order.forEach(function (i) {
+    var w = wires[i], s = exitCell(w.a), e = exitCell(w.b);
+    var p = search(s, e);
+    if (!p) { out[i] = null; return; }
+    p.forEach(function (c) { var k = c[1] * W + c[0]; if (used[k] < 60) used[k]++; });
+    // puntos: borna → salida → camino → entrada → borna
+    var pts = [[w.a.x, w.a.y]];
+    var sx = s.x * G, sy = s.y * G;
+    if (w.a.dy) pts.push([w.a.x, sy]); else pts.push([sx, w.a.y]);
+    p.forEach(function (c) { pts.push([c[0] * G, c[1] * G]); });
+    var ex2 = e.x * G, ey2 = e.y * G;
+    if (w.b.dy) pts.push([w.b.x, ey2]); else pts.push([ex2, w.b.y]);
+    pts.push([w.b.x, w.b.y]);
+    out[i] = simplify(pts);
+  });
+  return out;
+}
+// quita puntos repetidos y alineados
+function simplify(pts) {
+  var o = [];
+  pts.forEach(function (p) { var l = o[o.length - 1]; if (!l || l[0] !== p[0] || l[1] !== p[1]) o.push(p); });
+  var r = [o[0]];
+  for (var i = 1; i < o.length - 1; i++) {
+    var a = r[r.length - 1], b = o[i], c = o[i + 1];
+    if ((a[0] === b[0] && b[0] === c[0]) || (a[1] === b[1] && b[1] === c[1])) continue;
+    r.push(b);
+  }
+  if (o.length > 1) r.push(o[o.length - 1]);
+  return r;
+}
+// trazado SVG con esquinas ligeramente redondeadas
+function routeD(pts, rad) {
+  rad = rad === undefined ? 5 : rad;
+  var d = 'M' + pts[0][0] + ' ' + pts[0][1];
+  for (var i = 1; i < pts.length; i++) {
+    var p = pts[i];
+    if (i < pts.length - 1 && rad > 0) {
+      var a = pts[i - 1], n = pts[i + 1];
+      var l1 = Math.hypot(p[0] - a[0], p[1] - a[1]), l2 = Math.hypot(n[0] - p[0], n[1] - p[1]), r = Math.min(rad, l1 / 2, l2 / 2);
+      var x1 = p[0] - (p[0] - a[0]) / (l1 || 1) * r, y1 = p[1] - (p[1] - a[1]) / (l1 || 1) * r;
+      var x2 = p[0] + (n[0] - p[0]) / (l2 || 1) * r, y2 = p[1] + (n[1] - p[1]) / (l2 || 1) * r;
+      d += ' L' + x1 + ' ' + y1 + ' Q' + p[0] + ' ' + p[1] + ' ' + x2 + ' ' + y2;
+    } else d += ' L' + p[0] + ' ' + p[1];
+  }
+  return d;
+}
+// camino rápido en ángulo recto (mientras se arrastra un componente)
+function quickOrtho(a, b) {
+  var s = ROUTE.stub, ax = a.x + (a.dx || 0) * s, ay = a.y + (a.dy || 0) * s, bx = b.x + (b.dx || 0) * s, by = b.y + (b.dy || 0) * s;
+  var my = (ay + by) / 2;
+  return simplify([[a.x, a.y], [ax, ay], [ax, my], [bx, my], [bx, by], [b.x, b.y]]);
+}
+
+if (typeof module !== 'undefined') module.exports = { routeWires: routeWires, routeD: routeD };
 
 // ============================================================
 //  PANEL BOP INTEGRADO (máquina de estados de menús)
@@ -3886,12 +4036,17 @@ function renderWiring() {
   WIRE.termPos = {}; WIRE.elems = {}; WIRE.wireEls = [];
   var gComps = sv('g', {}, svg), gWires = sv('g', {}, svg), gTerms = sv('g', {}, svg);
   APP.circ.comps.forEach(function (c) { drawComp(c, gComps, gTerms); });
+  var routes = WIRE.ortho ? wireRoutes() : null;
   APP.circ.wires.forEach(function (w, i) {
     var A = WIRE.termPos[w.a], B = WIRE.termPos[w.b];
     if (!A || !B) return;
-    var dist = Math.hypot(A.x - B.x, A.y - B.y), k = 30 + Math.min(120, dist * 0.3);
-    var kA = A.dy < 0 ? Math.min(k, 45) : k, kB = B.dy < 0 ? Math.min(k, 45) : k;
-    var d = 'M' + A.x + ' ' + A.y + ' C' + (A.x + A.dx * kA) + ' ' + (A.y + A.dy * kA) + ' ' + (B.x + B.dx * kB) + ' ' + (B.y + B.dy * kB) + ' ' + B.x + ' ' + B.y;
+    var d;
+    if (routes && routes[i]) d = routeD(routes[i], 6);
+    else {
+      var dist = Math.hypot(A.x - B.x, A.y - B.y), k = 30 + Math.min(120, dist * 0.3);
+      var kA = A.dy < 0 ? Math.min(k, 45) : k, kB = B.dy < 0 ? Math.min(k, 45) : k;
+      d = 'M' + A.x + ' ' + A.y + ' C' + (A.x + A.dx * kA) + ' ' + (A.y + A.dy * kA) + ' ' + (B.x + B.dx * kB) + ' ' + (B.y + B.dy * kB) + ' ' + B.x + ' ' + B.y;
+    }
     var p = sv('path', { d: d, class: 'wire' + (WIRE.selWire === i ? ' sel' : ''), stroke: 'var(--wfl)' }, gWires);
     var hit = sv('path', { d: d, class: 'wire-hit' }, gWires);
     hit.addEventListener('pointerdown', function (ev) { ev.stopPropagation(); WIRE.selWire = i; WIRE.pending = null; renderWiring(); });
@@ -4171,8 +4326,8 @@ function initWiring() {
     renderWiring();
   });
   var end = function (ev) {
-    if (WIRE.resize) { WIRE.resize = null; return; }
-    if (WIRE.drag) { WIRE.drag = null; return; }
+    if (WIRE.resize) { WIRE.resize = null; renderWiring(); return; }
+    if (WIRE.drag) { WIRE.drag = null; renderWiring(); return; }
     // clic en la mesa sin arrastrar: anula la selección
     if (pzUp(ev) && (WIRE.pending || WIRE.selWire !== null)) { WIRE.pending = null; WIRE.selWire = null; renderWiring(); }
   };
@@ -4393,6 +4548,42 @@ function updateControls() {
 // Montacargas activo: hay cabina en la mesa y la carga del motor es el montacargas
 function liftActive() { return APP.drive.cfg.load === 'hoist' && APP.circ.comps.some(function (c) { return c.type === 'lift'; }); }
 function liftExt() { return { on: liftActive(), pos: APP.drive.lift.pos, H: LIFT.H, zone: LIFT.fcZone }; }
+
+// ---------- cables en bandeja: rutas en ángulo recto que esquivan los componentes ----------
+WIRE.ortho = true;
+try { WIRE.ortho = localStorage.getItem('v20sim.ortho') !== '0'; } catch (e) { }
+function wireObstacles() {
+  var o = [{ x: PLATE.x, y: PLATE.y, w: PLATE.w, h: regScrewY() + 6 - PLATE.y }];
+  APP.circ.comps.forEach(function (c) {
+    if (c.type === 'v20') return;
+    var g = geom(c), k = SC(c), m = 8;
+    o.push({ x: c.x - m, y: c.y - m, w: g.w * k + 2 * m, h: g.h * k + 2 * m });
+  });
+  return o;
+}
+function wireRoutes() {
+  var moving = WIRE.drag ? WIRE.drag.c.id : WIRE.resize ? WIRE.resize.c.id : null;
+  var ends = APP.circ.wires.map(function (w) { var A = WIRE.termPos[w.a], B = WIRE.termPos[w.b]; return A && B ? { a: A, b: B } : null; });
+  if (moving) {
+    // mientras se arrastra: los cables del componente que se mueve van por un camino rápido; el resto se queda como estaba
+    return APP.circ.wires.map(function (w, i) {
+      var e = ends[i]; if (!e) return null;
+      var touches = w.a.split(':')[0] === moving || w.b.split(':')[0] === moving;
+      var old = WIRE.routeByWire && WIRE.routeByWire[w.a + '|' + w.b];
+      return !touches && old ? old : quickOrtho(e.a, e.b);
+    });
+  }
+  var key = JSON.stringify([wireObstacles(), ends.map(function (e) { return e ? [e.a.x, e.a.y, e.a.dx, e.a.dy, e.b.x, e.b.y, e.b.dx, e.b.dy] : 0; })]);
+  if (WIRE.routeKey !== key) {
+    var list = [], idx = [];
+    ends.forEach(function (e, i) { if (e) { list.push(e); idx.push(i); } });
+    var r = routeWires(wireObstacles(), list, WORLD), res = [];
+    idx.forEach(function (i, k) { res[i] = r[k]; });
+    WIRE.routeKey = key; WIRE.routes = res; WIRE.routeByWire = {};
+    APP.circ.wires.forEach(function (w, i) { if (res[i]) WIRE.routeByWire[w.a + '|' + w.b] = res[i]; });
+  }
+  return WIRE.routes;
+}
 
 // ============================================================
 //  INTERFAZ (3): tabla de parámetros, PLC, registro, gráficas
@@ -6165,6 +6356,8 @@ function initS7() {
   $('s7AddTag').onclick = function () { var t = APP.s7.prog.tags; t.push({ name: s7FreeName(), type: 'Bool', addr: s7FreeAddr(), comment: '' }); s7Render(); };
   $('hmiAdd').onclick = function () { APP.s7.hmi.push({ t: 'btn', x: 40, y: 40, w: 180, h: 70, txt: 'Botón', tag: '', col: '#1c7ed6' }); S7UI.hmiSel = APP.s7.hmi.length - 1; s7Render(); };
   $('hmiExample').onclick = function () { APP.s7.hmi = HMI_MONTACARGAS(); s7Render(); };
+  $('chkOrtho').checked = WIRE.ortho;
+  $('chkOrtho').onchange = function () { WIRE.ortho = this.checked; try { localStorage.setItem('v20sim.ortho', this.checked ? '1' : '0'); } catch (e) { } WIRE.routeKey = null; renderWiring(); };
   $('cfgWeight').oninput = function () { APP.drive.cfg.weight = +this.value; };
   var hp = $('hmiPrev');
   hp.addEventListener('pointerdown', function (ev) { var p = hmiSvgPt(hp, ev); hmiPress(p.x, p.y); hp.setPointerCapture(ev.pointerId); });
@@ -6676,7 +6869,7 @@ EXAMPLES.push({
   abs: true,
   desc: '<p>Montaje del esquema del reto. El <b>S7-1200</b> lee PP (NC, I0.0), PS1/PB1/PS2/PB2 (I0.1…I0.4), FC1 abajo (I0.5) y FC2 arriba (I0.6), y el peso en AI0 (sensor 0…10 V = 0…8000 g). Sus relés dan las órdenes al V20: Q0.0 → DI1 subir, Q0.1 → DI2 bajar, Q0.2 → DI3 (20 Hz), Q0.3 → DI4 (45 Hz). 1L recibe 24 V del V20 (borna 13), 2L de L+ para los pilotos PV (Q0.5) y PR (Q0.6). El M del PLC va a DIC y al 0 V del V20 (PNP).</p>' +
     '<table><tr><td>P0700 / P1000</td><td>2 / 3 (bornas, frecuencias fijas)</td></tr><tr><td>P0701 / P0702</td><td>1 (ON/OFF1) / 2 (ON inverso/OFF1)</td></tr><tr><td>P0703 / P0704</td><td>15 / 16 (frecuencia fija bits 0 y 1)</td></tr><tr><td>P1016</td><td>1 (selección directa)</td></tr><tr><td>P1001 / P1002</td><td>20 Hz / 45 Hz</td></tr><tr><td>P1120 / P1121</td><td>2 s / 2 s</td></tr></table>' +
-    '<p><b>Detalles que se ven en la simulación:</b></p><ul><li>Las rampas las hace el V20: P1120 = P1121 = 2 s es el tiempo de 0 a 50 Hz (P1082), así que llega a 20 Hz en unos 0,8 s y de 20 a 45 Hz tarda 1 s más. Los temporizadores T1 (subida) y T2 (bajada) de 5 s del PLC son el tiempo a 20 Hz antes de pasar a 45 Hz. Míralo en las gráficas.</li><li>La parada con rampa hace que la cabina pase de largo el final de carrera: desde 45 Hz recorre unos 0,8 m más (aquí la leva del FC mide 1 m). Prueba P1121 = 5 s y verás el choque con el tope.</li><li>Con selección directa (P1016 = 1), si Q0.2 y Q0.3 se activan a la vez las frecuencias se suman (65 Hz → limitado a 50 Hz).</li><li>El paro PP es NC: en el programa se usa con contacto NA.</li></ul>' +
+    '<p><b>Detalles que se ven en la simulación:</b></p><ul><li>Las rampas las hace el V20: P1120 = P1121 = 2 s es el tiempo de 0 a 50 Hz (P1082), así que llega a 20 Hz en unos 0,8 s y de 20 a 45 Hz tarda 1 s más. Los temporizadores T1 (subida) y T2 (bajada) de 5 s del PLC son el tiempo a 20 Hz antes de pasar a 45 Hz. Míralo en las gráficas.</li><li>La parada con rampa hace que la cabina pase de largo el final de carrera: desde 45 Hz recorre unos 0,8 m más (aquí la leva del FC mide 1 m). Prueba P1121 = 5 s y verás el choque con el tope.</li><li>Con selección directa (P1016 = 1), si Q0.2 y Q0.3 se activan a la vez las frecuencias se suman (65 Hz → limitado a 50 Hz).</li><li>El paro PP es NC: en el programa se usa con contacto NC en «Paro_Subir»/«Paro_Bajar» (vale 1 cuando se pulsa).</li><li>Subir y bajar son cajas <b>SR</b> (prioridad al reset): S = pulsadores con peso correcto y sin el otro sentido; R1 = PP, PARO de la HMI o el final de carrera.</li></ul>' +
     '<p>Programa en la pestaña <b>🧩 PLC S7-1200 (KOP)</b>. «Cargar solo el cableado» deja la tabla de variables y el OB1 vacío para que lo programes tú.</p>',
   comps: RETO_MONTACARGAS_CIRC().comps,
   wires: RETO_MONTACARGAS_CIRC().wires,
