@@ -3,7 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Simulador SINAMICS V20</title>
+<title>Simulador variador SINAMICS V20 online gratis – prácticas de automatización</title>
+<meta name="description" content="Simulador online y gratuito de un variador de frecuencia tipo SINAMICS V20: panel BOP, parámetros, macros Cn001–Cn011, cableado de bornas, PLC S7-1200 programable en KOP con HMI, motor y prácticas de automatización industrial.">
+<meta name="author" content="AsturAlex">
+<link rel="canonical" href="https://asturalex.github.io/simulador-v20/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Simulador variador SINAMICS V20 online gratis – prácticas de automatización">
+<meta property="og:description" content="Simulador online y gratuito de un variador de frecuencia tipo SINAMICS V20: panel BOP, parámetros, macros Cn001–Cn011, cableado de bornas, PLC S7-1200 programable en KOP con HMI, motor y prácticas de automatización industrial.">
+<meta property="og:url" content="https://asturalex.github.io/simulador-v20/">
 <style>
 :root{
   --bg:#e9edf1; --panel:#ffffff; --ink:#1c2530; --mute:#5b6773; --line:#d3dae1; --accent:#00838f; --accent2:#006b75;
@@ -213,14 +221,49 @@ details.perturb summary{cursor:pointer;font-weight:600}
 .btnrow{grid-column:1/-1}
 a.hl{color:#2f6db3}
 
+/* ---------- S7-1200 / TIA ---------- */
+.s7view.on{display:flex;flex-direction:column;height:calc(100vh - 52px)}
+.s7-top{display:flex;align-items:center;gap:8px;padding:8px 12px;background:#d9e1e8;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.s7-top .sep{flex:0 0 12px}
+.s7diff{color:#a61e4d;font-weight:600;font-size:12.5px}
+.s7-body{display:flex;flex:1 1 auto;min-height:0}
+.s7-tree{flex:0 0 220px;background:#f3f5f7;border-right:1px solid var(--line);padding:10px;overflow:auto;font-size:13px}
+.s7-tree .tr1{margin-left:8px}.s7-tree .tr2{margin-left:18px;color:var(--mute)}.s7-tree .tr3{display:block;margin-left:30px;padding:2px 6px;border-radius:4px;color:var(--ink);text-decoration:none}
+.s7-tree .tr3.on{background:#a5d8ff;font-weight:700}.s7-tree .tr3:hover{background:#d0ebff}
+.s7-tree .tr-help{margin-top:14px;line-height:1.35}
+.s7-main{flex:1 1 auto;overflow:auto;padding:10px 14px;background:#fff;min-width:0}
+.s7-side{flex:0 0 270px;border-left:1px solid var(--line);background:#f8f9fa;padding:10px;overflow:auto}
+.s7-head{font-weight:700;color:var(--accent2);margin:2px 0 8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.kpal-g{margin-bottom:6px}.kpal-t{font-size:11.5px;color:var(--mute);margin-bottom:2px}
+.kpal-b{display:flex;flex-wrap:wrap;gap:4px}.kp{font-family:Consolas,monospace;font-size:12px}
+.knet{border:1px solid var(--line);border-radius:6px;margin-bottom:10px;padding:6px 8px;background:#fbfcfd}
+.knet.sel{border-color:#74c0fc;box-shadow:0 0 0 2px #d0ebff}
+.knet-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.knet-tit{flex:1 1 220px;border:1px solid transparent;background:transparent;font-weight:600;padding:2px 4px}
+.knet-tit:hover,.knet-tit:focus,.knet-cm:hover,.knet-cm:focus{border-color:var(--line);background:#fff}
+.knet-cm{width:100%;border:1px solid transparent;background:transparent;font-size:12px;color:var(--mute);padding:2px 4px;margin:2px 0}
+.knet-tools{display:flex;gap:3px}.knet-tools .mini{padding:1px 6px}
+.ksvg{display:block;max-width:none;overflow:visible;font-family:"Segoe UI",Arial,sans-serif;user-select:none}
+.kcell{fill:transparent;cursor:pointer}.kcell:hover{fill:#f1f8ff}.kcell.sel{fill:#d0ebff;stroke:#339af0;stroke-width:1.5}
+.kvhit{fill:transparent;cursor:pointer}.kvhit:hover{fill:rgba(240,140,0,.25)}
+#s7Props .kp-t{margin:4px 0 8px}#s7Props .kp-f{display:block;font-size:12px;color:var(--mute);margin-bottom:6px}
+#s7Props .kp-f input,#s7Props .kp-f select{display:block;width:100%;padding:3px 5px;font-family:Consolas,monospace;font-size:13px}
+.s7msg{margin-top:10px;border-top:1px solid var(--line);padding-top:6px;font-size:12.5px;max-height:160px;overflow:auto}
+.s7msg .e,.s7err div{color:#c92a2a}.s7msg .ok{color:#2b8a3e}
+.s7tags input,.s7tags select{width:100%;border:1px solid var(--line);padding:2px 4px;font-size:13px}.mono{font-family:Consolas,monospace}
+.s7tags td.on{color:#2b8a3e;font-weight:700}
+.s7err{font-size:12.5px;margin:6px 0}
+.hmiprev{width:100%;max-width:800px;display:block;border:10px solid #2b2f33;border-radius:8px;margin-bottom:8px;touch-action:none}
+.hmitbl input,.hmitbl select{font-size:12.5px;padding:2px 3px;border:1px solid var(--line)}.hmitbl tr.sel{background:#fff4e6}
+
 </style>
 </head>
 <body>
 <header class="top">
-  <div class="brand"><b>Simulador SINAMICS V20</b><span class="ver">versión 9 · uso didáctico</span></div>
+  <div class="brand"><b>Simulador SINAMICS V20</b><span class="ver">versión 10 · uso didáctico</span></div>
   <nav class="maintabs" id="mainTabs">
     <button data-main="mesa" class="on">🛠 Mesa de trabajo</button>
     <button data-main="datos">📋 Parámetros y estado</button>
+    <button data-main="s7">🧩 PLC S7-1200 (KOP)</button>
   </nav>
   <div class="tools">
     <button id="btnFull" class="btn" title="Pantalla completa (F11). Esc para salir">⛶ Pantalla completa</button>
@@ -247,7 +290,12 @@ a.hl{color:#2f6db3}
         <button class="mini" data-add="meter">Medidor</button>
         <button class="mini" data-add="psu">Fuente 24 V</button>
         <button class="mini" data-add="ptx" title="Transmisor de presión 0…10 bar, salida 4…20 mA a 2 hilos (para el PID con la bomba)">Transmisor presión</button>
-        <button class="mini" data-add="plc">PLC</button>
+        <button class="mini" data-add="plc" title="PLC sencillo con programa en texto">PLC simple</button>
+        <button class="mini" data-add="s7" title="SIMATIC S7-1200 CPU 1214C AC/DC/Rly, se programa en KOP en la pestaña PLC S7-1200">S7-1200</button>
+        <button class="mini" data-add="hmi" title="Panel táctil KTP700 Basic conectado al S7-1200">HMI</button>
+        <button class="mini" data-add="lift" title="Maqueta de montacargas: la cabina la mueve el motor del V20">Montacargas</button>
+        <button class="mini" data-add="fc" title="Final de carrera NA (13-14). Con el montacargas lo acciona la cabina">Final de carrera</button>
+        <button class="mini" data-add="wsens" title="Célula de carga con convertidor: 24 V de alimentación, salida 0…10 V = 0…8000 g">Sensor de peso</button>
         <span class="sep"></span>
         <button class="mini warn" id="btnDelWire" disabled>Borrar cable</button>
         <button class="mini warn" id="btnClearWires">Borrar todo</button>
@@ -314,6 +362,7 @@ a.hl{color:#2f6db3}
         <label>Conexión del motor <select id="cfgConn"><option value="Y">Estrella (Y)</option><option value="D">Triángulo (Δ)</option></select></label>
         <label>Carga <select id="cfgLoad"></select></label>
         <label>Par de carga <span><input type="range" id="cfgLoadPct" min="0" max="160" step="5"><output id="cfgLoadPctOut"></output></span></label>
+        <label>Peso en la cabina (montacargas) <span><input type="range" id="cfgWeight" min="0" max="8000" step="100"><output id="cfgWeightOut"></output></span></label>
         <label>Velocidad térmica <select id="cfgTherm"><option value="1">Real (×1)</option><option value="10">Rápida (×10)</option><option value="60">Muy rápida (×60)</option></select></label>
         <label class="chk"><input type="checkbox" id="cfgMotorConn"> Motor conectado a U-V-W (según el cableado de la mesa)</label>
       </div>
@@ -401,6 +450,63 @@ AQ0 = AI0 * 0.5 + 2         // aritmética + - * /  y comparaciones &gt; &lt; =<
   </section>
 </main>
 
+
+<main id="view-s7" class="mainview s7view">
+  <div class="s7-top">
+    <b>PLC_1 [CPU 1214C AC/DC/Rly]</b>
+    <span id="s7Led" class="pill">STOP</span>
+    <button id="s7Compile" class="btn">⚙ Compilar</button>
+    <button id="s7Download" class="btn accent" title="Compila y pasa el programa a la CPU">⬇ Cargar en dispositivo</button>
+    <button id="s7Run" class="btn">▶ RUN</button>
+    <button id="s7Stop" class="btn">■ STOP</button>
+    <button id="s7Mon" class="btn" title="Ver el estado del programa en la CPU (corriente en verde)">👓 Observación</button>
+    <span class="sep"></span>
+    <button id="s7Example" class="btn">📘 Programa del montacargas</button>
+    <button id="s7Clear" class="btn">🗑 Programa nuevo</button>
+    <span id="s7Diff" class="s7diff" hidden>⚠ El programa del editor no coincide con el de la CPU: «Cargar en dispositivo» para pasar los cambios.</span>
+    <span id="s7Diff2" class="s7diff" hidden>La CPU no tiene programa cargado.</span>
+  </div>
+  <div class="s7-body">
+    <nav class="s7-tree" id="s7Tree">
+      <div class="tr0">📁 Proyecto</div>
+      <div class="tr1">🖥 PLC_1 [CPU 1214C]</div>
+      <div class="tr2">📂 Bloques de programa</div>
+      <a href="#" class="tr3" data-s7v="ob1">▦ Main [OB1]</a>
+      <div class="tr2">📂 Variables PLC</div>
+      <a href="#" class="tr3" data-s7v="tags">▤ Tabla de variables estándar</a>
+      <div class="tr1">📟 HMI_1 [KTP700 Basic]</div>
+      <a href="#" class="tr3" data-s7v="hmi">▭ Imagen raíz</a>
+      <div class="small tr-help">KOP en rejilla: cada segmento tiene filas y columnas. Haz clic en una celda y elige la instrucción. Las ramas (OR) se hacen uniendo filas con el trazo vertical entre celdas. Los operandos se escriben como en TIA: "Nombre" o %I0.0, %Q0.5, %M10.0, %MW20, %MD24, %IW64, T#5s.</div>
+    </nav>
+    <section class="s7-main">
+      <div id="s7v-ob1">
+        <div class="s7-head">Main [OB1] · KOP <button id="s7NewNet" class="mini">+ Segmento</button></div>
+        <div id="s7Nets"></div>
+      </div>
+      <div id="s7v-tags" hidden>
+        <div class="s7-head">Variables PLC · Tabla de variables estándar <button id="s7AddTag" class="mini">+ Añadir variable</button></div>
+        <table class="ptable s7tags" id="s7TagTbl"><thead><tr><th>Nombre</th><th>Tipo de datos</th><th>Dirección</th><th>Comentario</th><th>Valor de observación</th><th>Modificar</th><th></th></tr></thead><tbody></tbody></table>
+        <div id="s7TagErr" class="s7err"></div>
+        <p class="small">E/S de la CPU 1214C: entradas %I0.0…%I0.7 y %I1.0…%I1.5, salidas de relé %Q0.0…%Q0.7 y %Q1.0…%Q1.1, entradas analógicas %IW64 (AI0) y %IW66 (AI1) con 0…10 V = 0…27648. Marcas %M, %MW, %MD. Un Real o un DInt ocupa una doble palabra (%MD).</p>
+      </div>
+      <div id="s7v-hmi" hidden>
+        <div class="s7-head">HMI_1 · Imagen raíz (800 × 480) <button id="hmiAdd" class="mini">+ Elemento</button> <button id="hmiExample" class="mini">Pantalla del montacargas</button></div>
+        <svg id="hmiPrev" viewBox="0 0 800 480" class="hmiprev"><g id="hmiPrevG"></g></svg>
+        <table class="ptable hmitbl" id="hmiTbl"><thead><tr><th>Tipo</th><th>Texto</th><th>Variable PLC</th><th>X</th><th>Y</th><th>Ancho</th><th>Alto</th><th>Unid./máx.</th><th>Color</th><th></th></tr></thead><tbody></tbody></table>
+        <p class="small">La HMI se comunica con el S7-1200 por PROFINET (se supone conectada). Un botón pone su variable a 1 mientras se pulsa y a 0 al soltar: usa marcas %M, no entradas %I. Los botones también funcionan en esta vista previa.</p>
+      </div>
+      <div id="s7Msg" class="s7msg"></div>
+    </section>
+    <aside class="s7-side" id="s7Side">
+      <div class="s7-head">Instrucciones</div>
+      <div id="s7Pal"></div>
+      <div class="kpal-b" style="margin-top:6px"><button class="mini" id="s7VlL" title="Une la celda seleccionada con la de abajo por su lado izquierdo">⤓ Rama izq.</button><button class="mini" id="s7VlR" title="Une la celda seleccionada con la de abajo por su lado derecho">⤓ Rama der.</button><button class="mini warn" id="s7Del" title="Borrar el elemento (Supr)">Borrar</button></div>
+      <div class="s7-head" style="margin-top:10px">Propiedades</div>
+      <div id="s7Props"></div>
+      <datalist id="s7TagList"></datalist><datalist id="s7TagList2"></datalist>
+    </aside>
+  </div>
+</main>
 <div id="prDlg" class="dlg" hidden>
   <div class="dlg-box">
     <div class="dlg-head"><b>Prácticas de variadores (clase)</b><button class="mini" id="prClose">Cerrar</button></div>
@@ -430,6 +536,70 @@ AQ0 = AI0 * 0.5 + 2         // aritmética + - * /  y comparaciones &gt; &lt; =<
   </div>
 </div>
 <div id="toast" class="toast" hidden></div>
+
+<style>
+.seo-info{max-width:960px;margin:28px auto 0;padding:24px 16px 32px;color:var(--ink);line-height:1.55}
+.seo-info h1{font-size:24px;margin:0 0 10px}
+.seo-info h2{font-size:19px;margin:26px 0 8px;color:var(--accent2)}
+.seo-info h3{font-size:15px;margin:16px 0 4px}
+.seo-info p{margin:6px 0}
+.seo-info ul,.seo-info ol{margin:6px 0;padding-left:22px}
+.seo-info code{background:#f1f4f7;border:1px solid var(--line);border-radius:4px;padding:0 4px;font-size:13px}
+.seo-info .aviso{background:#fff8e6;border:1px solid #f0d58c;border-radius:8px;padding:12px 14px;margin-top:26px}
+.seo-info .copy{margin-top:16px;color:var(--mute);font-size:13px;text-align:center}
+</style>
+<section class="seo-info" id="informacion">
+  <h1>Simulador de variador de frecuencia SINAMICS V20 online</h1>
+  <p>Este simulador gratuito sirve para practicar la configuración de un variador de frecuencia tipo SINAMICS V20 sin tener el equipo delante. Funciona en el navegador (Chrome o Edge), no hay que instalar nada y está pensado para alumnos de automatización y robótica industrial, electricidad y mantenimiento que quieren repasar en casa lo que se ve en clase.</p>
+
+  <h2>Qué puedes hacer con el simulador</h2>
+  <ul>
+    <li><b>Panel BOP:</b> pantalla, teclas OK, flechas, M, Run y Stop, menús de parámetros, puesta en marcha rápida (SETUP) y macros de conexión Cn001 a Cn011.</li>
+    <li><b>Parámetros:</b> tabla editable con nivel de acceso P0003, restricciones de P0010 (datos de motor, puesta en marcha y reset de fábrica) y ayuda de cada parámetro.</li>
+    <li><b>Cableado interactivo:</b> bornas de entradas digitales, analógicas y relés, pulsadores NA y NC, selectores, potenciómetros, lámparas, medidor analógico y un PLC simulado. Los cables se colorean según su tensión y se avisa de los cortocircuitos.</li>
+    <li><b>Motor y carga:</b> ventilador, cinta, bomba y volante de inercia, conexión estrella o triángulo, rampas de aceleración y deceleración, corriente, tensión del circuito intermedio, fallos y alarmas.</li>
+    <li><b>PLC S7-1200 programable en KOP (ladder)</b> al estilo TIA Portal: tabla de variables PLC, segmentos con contactos, bobinas, flancos, temporizadores TON/TOF/TP, contadores, comparadores, MOVE, NORM_X/SCALE_X, carga en la CPU, RUN/STOP y observación online. Incluye una pantalla HMI tipo KTP700 con botones, pilotos y valores.</li>
+    <li><b>Montacargas</b> con finales de carrera que acciona la cabina, sensor de peso 0…10 V y el ejemplo completo de un reto de clase (S7-1200 + HMI + V20).</li>
+    <li><b>Gráficas en tiempo real</b> de frecuencia, corriente y tensión Vdc.</li>
+    <li><b>Ejemplos y prácticas precargadas</b>, con botón para comprobar la solución, y guardado de la configuración en un archivo JSON.</li>
+  </ul>
+
+  <h2>Prácticas incluidas</h2>
+  <ol>
+    <li>Marcha y frecuencia desde la consola.</li>
+    <li>ON/OFF e inversión por bornas, frecuencia desde la consola.</li>
+    <li>OFF, giro derecha y giro izquierda (control a 3 hilos).</li>
+    <li>ON/OFF y tres velocidades fijas (selección directa).</li>
+    <li>Marcha desde la consola y 16 velocidades fijas en binario.</li>
+    <li>ON/OFF, inversión y subir/bajar con el potenciómetro motorizado (MOP) por bornas.</li>
+    <li>ON/OFF e inversión por bornas, consigna con potenciómetro.</li>
+    <li>ON/OFF, potenciómetro o dos velocidades fijas.</li>
+    <li>Marcha, paro y cambio de sentido desde el PLC.</li>
+  </ol>
+  <p>Abre el botón <b>🎓 Prácticas</b> en la parte superior para cargar el enunciado y comprobar tu montaje.</p>
+
+  <h2>Preguntas frecuentes</h2>
+  <h3>¿Cómo se configura el V20 para control a 3 hilos?</h3>
+  <p>Con las bornas como fuente de órdenes (<code>P0700 = 2</code>) y <code>P0727 = 2</code>, las entradas se reinterpretan: <code>P0701 = 1</code> es el STOP (se cablea con un pulsador NC), <code>P0702 = 2</code> es el impulso de giro a derechas y <code>P0703 = 12</code> el impulso de giro a izquierdas. Es la misma idea que la macro Cn007. Un error típico es cablear el STOP con un pulsador NA: entonces el motor nunca arranca.</p>
+  <h3>¿Cómo se hace un reset de fábrica?</h3>
+  <p>Se pone <code>P0010 = 30</code> y después <code>P0970 = 1</code>. El variador vuelve a los valores por defecto.</p>
+  <h3>¿Por qué no me deja cambiar los datos del motor?</h3>
+  <p>Los datos de placa del motor (tensión, corriente, potencia, frecuencia y velocidad nominales) solo se pueden cambiar con <code>P0010 = 1</code> (puesta en marcha rápida). Al terminar hay que volver a dejar <code>P0010 = 0</code> para poder arrancar.</p>
+  <h3>¿Para qué sirven las macros de conexión Cn?</h3>
+  <p>Cargan de una vez los ajustes de bornas para un caso típico: control desde el BOP, por entradas digitales, velocidades fijas, consigna analógica, 2 o 3 hilos, etc. Se eligen en el menú de puesta en marcha del panel.</p>
+  <h3>¿El motor no arranca aunque doy la orden de marcha?</h3>
+  <p>Revisa que no haya un fallo activo, que OFF2 y OFF3 tengan 24 V (son activos a nivel bajo) y que, tras un fallo, un OFF2 o el encendido, hayas quitado la orden ON y la hayas vuelto a dar.</p>
+  <h3>¿Se puede programar un PLC como en TIA Portal?</h3>
+  <p>Sí. Añade el S7-1200 en la mesa de trabajo y abre la pestaña <b>PLC S7-1200 (KOP)</b>: rellena la tabla de variables, dibuja los segmentos del OB1 en lenguaje de contactos, pulsa «Cargar en dispositivo» y pasa la CPU a RUN. Con la observación activada ves la corriente en verde. Es una simulación didáctica, no TIA Portal.</p>
+  <h3>¿Necesito instalar algo o tener internet?</h3>
+  <p>No. Basta con abrir esta página en Chrome o Edge, también desde el ordenador del aula.</p>
+
+  <div class="aviso">
+    <b>Aviso:</b> proyecto educativo no oficial. No está afiliado, patrocinado ni respaldado por Siemens AG. SIEMENS y SINAMICS son marcas registradas de Siemens AG. El comportamiento del simulador es aproximado: para trabajar con un equipo real, consulta siempre el manual oficial del fabricante.
+  </div>
+  <p class="copy">© 2026 AsturAlex. Todos los derechos reservados.</p>
+</section>
+
 
 <script>
 "use strict";
@@ -759,8 +929,11 @@ var LOADS = {
   fan:     { txt: 'Ventilador (par ∝ n²)', J: 0.010, k2: 0.95, k0: 0, fr: 0.03, stat: 0.03 },
   pump:    { txt: 'Bomba centrífuga (par ∝ n² + estático)', J: 0.004, k2: 0.75, k0: 0.12, fr: 0.03, stat: 0.15 },
   conveyor:{ txt: 'Cinta transportadora (par constante)', J: 0.030, k2: 0, k0: 0.80, fr: 0.03, stat: 1.0 },
-  flywheel:{ txt: 'Volante de inercia (mucha inercia)', J: 0.250, k2: 0, k0: 0.03, fr: 0.02, stat: 0.05 }
+  flywheel:{ txt: 'Volante de inercia (mucha inercia)', J: 0.250, k2: 0, k0: 0.03, fr: 0.02, stat: 0.05 },
+  hoist:   { txt: 'Montacargas (reductor sinfín: subir pide más par que bajar)', J: 0.015, k2: 0, k0: 0.05, fr: 0.03, stat: 0.08 }
 };
+// Montacargas de la maqueta: recorrido, velocidad y finales de carrera (modelo propio, no del manual)
+var LIFT = { H: 6.0, vNom: 1.0, nRef: 1500, fcZone: 1.0, wMax: 8000, posStart: 0.5 };
 // Motor real del banco (placa): 0,75 kW, 230/400 V Δ/Y, 3,22/1,86 A, 1395 rpm, 50 Hz, 4 polos
 var MOTOR = { Pn: 0.75, Vph: 230, Iph: 1.86, nn: 1395, fn: 50, pp: 2, Jm: 0.0025, cos: 0.79 };
 MOTOR.Tn = MOTOR.Pn * 1000 / (MOTOR.nn * 2 * Math.PI / 60);   // ≈ 5,13 Nm
@@ -774,7 +947,8 @@ var DRIVES = {
 };
 
 function Drive() {
-  this.cfg = { drive: '400', mains: 400, conn: 'Y', load: 'fan', loadPct: 100, thermSpeed: 1, motorConnected: true, ambient: 25, demand: 0.5, wind: 0, fault: '', fanFail: false, phaseLoss: false, hsSensor: false, cloneSD: false };
+  this.cfg = { drive: '400', mains: 400, conn: 'Y', load: 'fan', loadPct: 100, thermSpeed: 1, motorConnected: true, ambient: 25, demand: 0.5, wind: 0, fault: '', fanFail: false, phaseLoss: false, hsSensor: false, cloneSD: false, weight: 2000, liftRev: false };
+  this.lift = { pos: LIFT.posStart, crash: '' };
   this.mainsOn = true;
   this.log = [];          // mensajes para la interfaz
   this.powered = true;
@@ -1551,6 +1725,14 @@ Drive.prototype.physics = function (dt) {
   if (cfg.load === 'conveyor' && cfg.fault === 'belt') Tstat = 0.02 * M.Tn;
   var Tw = cfg.load === 'fan' ? (cfg.wind || 0) / 100 * 0.25 * M.Tn : 0;     // tiro de aire sobre el ventilador
   var Tdrive = T + Tw;
+  // montacargas con reductor sinfín-corona (irreversible): subir cuesta más par que bajar y, parado, la cabina no cae
+  var hoist = cfg.load === 'hoist', up = cfg.liftRev ? -1 : 1;
+  if (hoist) {
+    var goingUp = Math.abs(nrm) > 0.5 ? nrm * up > 0 : Tdrive * up > 0;
+    var wk = Math.max(0, Math.min(LIFT.wMax, cfg.weight || 0)) / LIFT.wMax;
+    Tl = (goingUp ? 0.30 + 0.50 * wk : 0.12 + 0.12 * wk) * M.Tn;
+    Tstat = Tl * 1.15;
+  }
   if (Math.abs(nrm) < 0.5) {
     if (Math.abs(Tdrive) <= Tstat) { s.n = 0; w = 0; }
     else { s.n += (Tdrive - Math.sign(Tdrive) * Tstat) / J * dt * 60 / (2 * Math.PI); }
@@ -1560,6 +1742,7 @@ Drive.prototype.physics = function (dt) {
     if (nNew * nrm < 0 && Math.abs(Tdrive) < Tstat) nNew = 0;
     s.n = nNew;
   }
+  if (hoist) this.liftMove(dt, up);
   // ---- presión de la bomba (para el PID) ----
   var pTarget = 0;
   if (cfg.load === 'pump' && cfg.fault !== 'dry' && s.n > 0) pTarget = 8 * Math.pow(s.n / M.nn, 2) * (1 - 0.4 * (cfg.demand === undefined ? 0.5 : cfg.demand));
@@ -1787,7 +1970,22 @@ Drive.prototype.diagnose = function () {
   return out;
 };
 
-if (typeof module !== 'undefined') module.exports = { Drive: Drive, LOADS: LOADS, MOTOR: MOTOR, DRIVES: DRIVES };
+// Posición de la cabina y topes mecánicos
+Drive.prototype.liftMove = function (dt, up) {
+  var L = this.lift, s = this.st;
+  var v = s.n * up / LIFT.nRef * LIFT.vNom;
+  L.v = v;
+  L.pos += v * dt;
+  var hit = '';
+  if (L.pos > LIFT.H) { L.pos = LIFT.H; if (v > 0) hit = 'superior'; }
+  if (L.pos < 0) { L.pos = 0; if (v < 0) hit = 'inferior'; }
+  if (hit) {
+    s.n = 0;   // la cabina choca: el motor se queda bloqueado
+    if (L.crash !== hit) { L.crash = hit; this.msg('¡Choque! La cabina ha llegado al tope mecánico ' + hit + ' con el motor empujando: el final de carrera no la ha parado a tiempo (o no está cableado).', 'err'); }
+  } else if (L.pos > 0.05 && L.pos < LIFT.H - 0.05) L.crash = '';
+};
+
+if (typeof module !== 'undefined') module.exports = { Drive: Drive, LIFT: LIFT, LOADS: LOADS, MOTOR: MOTOR, DRIVES: DRIVES };
 
 // ============================================================
 //  CABLEADO: componentes, bornas y resolución de potenciales
@@ -1800,6 +1998,8 @@ var V20_TERMS = [
   { t: '15', lbl: 'DO1+', g: 'DO' }, { t: '16', lbl: 'DO1-', g: 'DO' }, { t: '17', lbl: 'DO2 NC', g: 'DO' }, { t: '18', lbl: 'DO2 NO', g: 'DO' }, { t: '19', lbl: 'DO2 C', g: 'DO' },
   { t: 'U', lbl: 'U', g: 'PW' }, { t: 'V', lbl: 'V', g: 'PW' }, { t: 'W', lbl: 'W', g: 'PW' }, { t: 'PE', lbl: 'PE', g: 'PW' }
 ];
+var S7_DI_T = ['.0', '.1', '.2', '.3', '.4', '.5', '.6', '.7'].map(function (b) { return 'I0' + b; }).concat(['.0', '.1', '.2', '.3', '.4', '.5'].map(function (b) { return 'I1' + b; }));
+var S7_DQ_T = ['.0', '.1', '.2', '.3', '.4', '.5', '.6', '.7'].map(function (b) { return 'Q0' + b; }).concat(['Q1.0', 'Q1.1']);
 var POWER_T = { U: 1, V: 1, W: 1, PE: 1 };
 var COMP_TYPES = {
   v20:   { name: 'SINAMICS V20', terms: V20_TERMS.map(function (x) { return x.t; }), fixed: true },
@@ -1814,7 +2014,12 @@ var COMP_TYPES = {
   psu:   { name: 'Fuente externa 24 V', terms: ['+', '-'], prefix: 'G' },
   ptx:   { name: 'Transmisor de presión 0…10 bar / 4…20 mA (2 hilos)', terms: ['+', '-'], prefix: 'B' },
   motor: { name: 'Motor trifásico', terms: ['U1', 'V1', 'W1', 'PE'], prefix: 'M' },
-  plc:   { name: 'PLC simulado', terms: ['L+', 'M', 'I0', 'I1', 'I2', 'I3', 'I4', 'I5', 'I6', 'I7', 'Q0', 'Q1', 'Q2', 'Q3', 'AQ0', 'AI0'], prefix: 'PLC' }
+  plc:   { name: 'PLC simulado', terms: ['L+', 'M', 'I0', 'I1', 'I2', 'I3', 'I4', 'I5', 'I6', 'I7', 'Q0', 'Q1', 'Q2', 'Q3', 'AQ0', 'AI0'], prefix: 'PLC' },
+  s7:    { name: 'S7-1200 CPU 1214C AC/DC/Rly', terms: ['L+', 'M', '1M'].concat(S7_DI_T, ['2M', 'AI0', 'AI1', '1L'], S7_DQ_T.slice(0, 5), ['2L'], S7_DQ_T.slice(5)), prefix: 'PLC_' },
+  fc:    { name: 'Final de carrera (NA 13-14)', terms: ['13', '14'], prefix: 'FC' },
+  wsens: { name: 'Sensor de peso con convertidor 0…10 V', terms: ['+', '-', 'OUT'], prefix: 'B' },
+  lift:  { name: 'Montacargas (maqueta)', terms: [], prefix: 'MC' },
+  hmi:   { name: 'HMI KTP700 Basic', terms: [], prefix: 'HMI_' }
 };
 
 function UF() { this.p = {}; }
@@ -1847,6 +2052,11 @@ function solveCircuit(circ, ext) {
       case 'estop': if (!c.state) uf.union(k('1'), k('2')); break;
       case 'sel3': if (c.state === 1) uf.union(k('C'), k('1')); if (c.state === 2) uf.union(k('C'), k('2')); break;
       case 'psu': sources.push({ p: k('+'), n: k('-'), v: 24, name: 'fuente externa ' + (c.label || c.id) }); break;
+      case 's7':
+        sources.push({ p: k('L+'), n: k('M'), v: 24, name: 'alimentación de sensores L+/M del S7-1200' });
+        S7_DQ_T.forEach(function (q, i) { if (ext.s7q && ext.s7q[i]) uf.union(k(i < 5 ? '1L' : '2L'), k(q)); });
+        break;
+      case 'fc': if (fcClosed(c, ext)) uf.union(k('13'), k('14')); break;
       case 'plc':
         sources.push({ p: k('L+'), n: k('M'), v: 24, name: 'alimentación del PLC (L+/M)' });
         for (var q = 0; q < 4; q++) if (ext.q && ext.q[q]) uf.union(k('L+'), k('Q' + q));
@@ -1875,13 +2085,23 @@ function solveCircuit(circ, ext) {
       else if (!potInfo[w] && Math.abs(V[w] - vw) > 0.3 && pass === 1) potInfo[w + '!'] = true;
     }
   });
+  // ---- sensor de peso: salida 0…10 V respecto a su − cuando tiene 24 V ----
+  var wsInfo = {};
+  comps.forEach(function (c) {
+    if (c.type !== 'wsens') return;
+    var a = uf.find(c.id + ':-'), b = uf.find(c.id + ':+'), o = uf.find(c.id + ':OUT');
+    var on = V[a] !== undefined && V[b] !== undefined && G[a] === G[b] && V[b] - V[a] >= 18 && V[b] - V[a] <= 30;
+    var vo = Math.max(0, Math.min(10, (ext.weight || 0) / 8000 * 10));
+    wsInfo[c.id] = { on: on, v: on ? vo : 0 };
+    if (on && V[o] === undefined) { V[o] = V[a] + vo; G[o] = G[a]; }
+  });
   function root(key) { return uf.find(key); }
   function diff(a, b) { a = uf.find(a); b = uf.find(b); if (V[a] === undefined || V[b] === undefined || G[a] !== G[b]) return null; return V[a] - V[b]; }
   // referencia de cada grupo para colorear
   var refOf = {};
   comps.forEach(function (c) {
     var r = null;
-    if (c.type === 'v20') r = c.id + ':14'; else if (c.type === 'plc') r = c.id + ':M'; else if (c.type === 'psu') r = c.id + ':-';
+    if (c.type === 'v20') r = c.id + ':14'; else if (c.type === 'plc' || c.type === 's7') r = c.id + ':M'; else if (c.type === 'psu') r = c.id + ':-';
     if (!r) return;
     var rr = uf.find(r);
     if (V[rr] !== undefined && refOf[G[rr]] === undefined) refOf[G[rr]] = V[rr];
@@ -1895,7 +2115,7 @@ function solveCircuit(circ, ext) {
   }
   // ---- lecturas ----
   var ptxNode = {};
-  var out = { ptx: {}, shorts: shorts, di: [false, false, false, false], diV: [null, null, null, null], ai: [{ v: 0, i: 0 }, { v: 0, i: 0 }], lamps: {}, meters: {}, plcIn: [], plcAI: 0, rel: rel, root: root, diff: diff, notes: [] };
+  var out = { ws: wsInfo, s7In: [], s7AI: [0, 0], ptx: {}, shorts: shorts, di: [false, false, false, false], diV: [null, null, null, null], ai: [{ v: 0, i: 0 }, { v: 0, i: 0 }], lamps: {}, meters: {}, plcIn: [], plcAI: 0, rel: rel, root: root, diff: diff, notes: [] };
   var v20 = comps.filter(function (c) { return c.type === 'v20'; })[0];
   var plc = comps.filter(function (c) { return c.type === 'plc'; })[0];
   var aoRoot = v20 ? uf.find(v20.id + ':4') : null;
@@ -1951,6 +2171,11 @@ function solveCircuit(circ, ext) {
     var da = diff(plc.id + ':AI0', plc.id + ':M');
     out.plcAI = da === null ? 0 : Math.max(0, Math.min(10, da));
   }
+  var s7c = comps.filter(function (c) { return c.type === 's7'; })[0];
+  if (s7c) {
+    S7_DI_T.forEach(function (t) { var dd = diff(s7c.id + ':' + t, s7c.id + ':1M'); out.s7In.push(dd !== null && Math.abs(dd) >= 15); });
+    ['AI0', 'AI1'].forEach(function (t, i) { var dd = diff(s7c.id + ':' + t, s7c.id + ':2M'); out.s7AI[i] = dd === null ? 0 : Math.max(0, Math.min(12, dd)); });
+  }
   // ---- circuito de potencia: salidas U-V-W del variador hacia el motor ----
   var mix = {};
   out.motor = { present: false, connected: false, rev: false, pe: false, notes: [] };
@@ -2004,6 +2229,14 @@ function solveCircuit(circ, ext) {
   return out;
 }
 
+// Final de carrera: lo acciona la cabina del montacargas (o se pulsa a mano si no hay montacargas)
+function fcClosed(c, ext) {
+  if (ext.lift && ext.lift.on) {
+    var H = ext.lift.H, z = ext.lift.zone, p = ext.lift.pos;
+    return c.at === 'top' ? p >= H - z : p <= z;
+  }
+  return !!c.state;
+}
 function assign(sources, uf) {
   var V = {}, G = {}, adj = {}, minOf = {}, shortRoots = {};
   var active = sources.filter(function (s) { return !s.shorted; });
@@ -2033,7 +2266,7 @@ function assign(sources, uf) {
   return { V: V, G: G, minOf: minOf, shortRoots: shortRoots };
 }
 
-if (typeof module !== 'undefined') module.exports = { solveCircuit: solveCircuit, COMP_TYPES: COMP_TYPES, V20_TERMS: V20_TERMS, POWER_T: POWER_T };
+if (typeof module !== 'undefined') module.exports = { solveCircuit: solveCircuit, fcClosed: fcClosed, S7_DI_T: S7_DI_T, S7_DQ_T: S7_DQ_T, COMP_TYPES: COMP_TYPES, V20_TERMS: V20_TERMS, POWER_T: POWER_T };
 
 // ============================================================
 //  PLC SIMULADO: programa en texto estructurado sencillo
@@ -2195,6 +2428,563 @@ Parser.prototype.func = function (name, a) {
 };
 
 if (typeof module !== 'undefined') module.exports = { PLC: PLC };
+
+// ============================================================
+//  PLC S7-1200 SIMULADO (CPU 1214C AC/DC/Rly) programado en KOP
+//  - memoria real por bytes: I (entradas), Q (salidas), M (marcas)
+//  - entradas I0.0…I1.5, salidas de relé Q0.0…Q1.1, analógicas IW64/IW66
+//  - tabla de variables PLC con nombre, tipo y dirección
+//  - OB1 «Main» con segmentos en rejilla (contactos, bobinas, cuadros)
+// ============================================================
+var S7_DI = ['I0.0', 'I0.1', 'I0.2', 'I0.3', 'I0.4', 'I0.5', 'I0.6', 'I0.7', 'I1.0', 'I1.1', 'I1.2', 'I1.3', 'I1.4', 'I1.5'];
+var S7_DQ = ['Q0.0', 'Q0.1', 'Q0.2', 'Q0.3', 'Q0.4', 'Q0.5', 'Q0.6', 'Q0.7', 'Q1.0', 'Q1.1'];
+var S7_TYPES = ['Bool', 'Int', 'DInt', 'Real', 'Word', 'Time'];
+var S7_AI_FULL = 27648;      // 10 V = 27648 (formato S7)
+
+// Catálogo de instrucciones KOP
+//  kind: 'c' contacto, 'coil' bobina, 'box' cuadro, 'w' hilo
+//  par: parámetros del cuadro [nombre, tipo esperado, entrada/salida]
+var KOP = {
+  NO:   { kind: 'c', txt: 'Contacto normalmente abierto', sym: '-| |-' },
+  NC:   { kind: 'c', txt: 'Contacto normalmente cerrado', sym: '-|/|-' },
+  P:    { kind: 'c', txt: 'Detectar flanco positivo del operando', sym: '-|P|-' },
+  N:    { kind: 'c', txt: 'Detectar flanco negativo del operando', sym: '-|N|-' },
+  NOT:  { kind: 'c', txt: 'Invertir el resultado lógico (RLO)', sym: '-|NOT|-', noOp: true },
+  CMP:  { kind: 'c', txt: 'Comparador', sym: 'CMP', par: [['IN1', 'num', 'in'], ['IN2', 'num', 'in']] },
+  COIL: { kind: 'coil', txt: 'Bobina de relé, salida', sym: '-( )-' },
+  NCOIL:{ kind: 'coil', txt: 'Bobina negada', sym: '-(/)-' },
+  S:    { kind: 'coil', txt: 'Activar salida (SET)', sym: '-(S)-' },
+  R:    { kind: 'coil', txt: 'Desactivar salida (RESET)', sym: '-(R)-' },
+  W:    { kind: 'w', txt: 'Hilo horizontal', sym: '──', noOp: true },
+  TON:  { kind: 'box', txt: 'Retardo a la conexión', tim: true, par: [['PT', 'time', 'in'], ['ET', 'time', 'out']] },
+  TOF:  { kind: 'box', txt: 'Retardo a la desconexión', tim: true, par: [['PT', 'time', 'in'], ['ET', 'time', 'out']] },
+  TP:   { kind: 'box', txt: 'Impulso', tim: true, par: [['PT', 'time', 'in'], ['ET', 'time', 'out']] },
+  CTU:  { kind: 'box', txt: 'Contador ascendente', cnt: true, par: [['R', 'bool', 'in'], ['PV', 'num', 'in'], ['CV', 'num', 'out']] },
+  CTD:  { kind: 'box', txt: 'Contador descendente', cnt: true, par: [['LD', 'bool', 'in'], ['PV', 'num', 'in'], ['CV', 'num', 'out']] },
+  MOVE: { kind: 'box', txt: 'Copiar valor', par: [['IN', 'num', 'in'], ['OUT1', 'num', 'out']] },
+  ADD:  { kind: 'box', txt: 'Sumar', dt: true, par: [['IN1', 'num', 'in'], ['IN2', 'num', 'in'], ['OUT', 'num', 'out']] },
+  SUB:  { kind: 'box', txt: 'Restar', dt: true, par: [['IN1', 'num', 'in'], ['IN2', 'num', 'in'], ['OUT', 'num', 'out']] },
+  MUL:  { kind: 'box', txt: 'Multiplicar', dt: true, par: [['IN1', 'num', 'in'], ['IN2', 'num', 'in'], ['OUT', 'num', 'out']] },
+  DIV:  { kind: 'box', txt: 'Dividir', dt: true, par: [['IN1', 'num', 'in'], ['IN2', 'num', 'in'], ['OUT', 'num', 'out']] },
+  NORM_X: { kind: 'box', txt: 'Normalizar (resultado 0,0…1,0)', par: [['MIN', 'num', 'in'], ['VALUE', 'num', 'in'], ['MAX', 'num', 'in'], ['OUT', 'num', 'out']] },
+  SCALE_X:{ kind: 'box', txt: 'Escalar (0,0…1,0 → MIN…MAX)', par: [['MIN', 'num', 'in'], ['VALUE', 'num', 'in'], ['MAX', 'num', 'in'], ['OUT', 'num', 'out']] },
+  SR:   { kind: 'box', txt: 'Biestable de desactivación/activación (prioridad RESET)', ff: true, par: [['R1', 'bool', 'in']] },
+  RS:   { kind: 'box', txt: 'Biestable de activación/desactivación (prioridad SET)', ff: true, par: [['S1', 'bool', 'in']] }
+};
+var CMP_OPS = ['==', '<>', '>', '>=', '<', '<='];
+
+function S7() {
+  this.I = new DataView(new ArrayBuffer(128));
+  this.Q = new DataView(new ArrayBuffer(128));
+  this.M = new DataView(new ArrayBuffer(1024));
+  this.inst = {};       // DB de instancia de temporizadores y contadores
+  this.edge = {};       // marcas de flanco internas
+  this.run = false;     // selector RUN/STOP
+  this.prog = S7_EMPTY();   // programa en el editor (offline)
+  this.loaded = null;   // programa cargado en la CPU (compilado)
+  this.loadedJSON = '';
+  this.err = [];
+  this.mon = {};        // datos de observación: mon[n] = { cell: {'r,c': {i,o}}, node: {'r,b': v} }
+  this.scan = 0;
+  this.di = []; this.ai = [0, 0];
+}
+function S7_EMPTY() {
+  return { tags: [], nets: [S7_NET('')] };
+}
+function S7_NET(title) { return { title: title || '', comment: '', rows: 2, cols: 7, cells: {}, vl: {} }; }
+
+// --------- acceso a memoria ---------
+S7.prototype.area = function (a) { return a === 'I' ? this.I : a === 'Q' ? this.Q : this.M; };
+S7.prototype.areaSize = function (a) { return a === 'M' ? 1024 : 128; };
+
+// Interpreta una dirección absoluta: %I0.0, %MW10, %MD20, %IW64…
+function s7ParseAddr(s) {
+  s = String(s || '').trim().toUpperCase().replace(/^%/, '');
+  var m = /^([IQM])(\d+)\.([0-7])$/.exec(s);
+  if (m) return { area: m[1], byte: +m[2], bit: +m[3], size: 0 };
+  m = /^([IQM])([BWD])(\d+)$/.exec(s);
+  if (m) return { area: m[1], byte: +m[3], size: m[2] === 'B' ? 1 : m[2] === 'W' ? 2 : 4 };
+  return null;
+}
+function s7AddrTxt(a) { return '%' + a.area + (a.size === 0 ? a.byte + '.' + a.bit : (a.size === 1 ? 'B' : a.size === 2 ? 'W' : 'D') + a.byte); }
+function s7TypeOk(type, a) {
+  if (type === 'Bool') return a.size === 0;
+  if (type === 'Int' || type === 'Word') return a.size === 2;
+  if (type === 'DInt' || type === 'Real' || type === 'Time') return a.size === 4;
+  return false;
+}
+function s7DefType(a) { return a.size === 0 ? 'Bool' : a.size === 2 ? 'Int' : a.size === 1 ? 'Byte' : 'DInt'; }
+
+S7.prototype.rd = function (a, type) {
+  var dv = this.area(a.area);
+  if (a.byte + Math.max(1, a.size) > this.areaSize(a.area)) return 0;
+  if (a.size === 0) return (dv.getUint8(a.byte) >> a.bit) & 1 ? true : false;
+  if (a.size === 1) return dv.getUint8(a.byte);
+  if (a.size === 2) return type === 'Word' ? dv.getUint16(a.byte) : dv.getInt16(a.byte);
+  return type === 'Real' ? dv.getFloat32(a.byte) : dv.getInt32(a.byte);
+};
+S7.prototype.wr = function (a, type, v) {
+  var dv = this.area(a.area);
+  if (a.byte + Math.max(1, a.size) > this.areaSize(a.area)) return;
+  if (a.size === 0) { var b = dv.getUint8(a.byte); b = v ? (b | (1 << a.bit)) : (b & ~(1 << a.bit)); dv.setUint8(a.byte, b); return; }
+  v = +v || 0;
+  if (a.size === 1) { dv.setUint8(a.byte, Math.round(v) & 255); return; }
+  if (a.size === 2) { var x = Math.round(v); if (type === 'Word') dv.setUint16(a.byte, x & 65535); else dv.setInt16(a.byte, Math.max(-32768, Math.min(32767, x))); return; }
+  if (type === 'Real') dv.setFloat32(a.byte, v);
+  else dv.setInt32(a.byte, Math.max(-2147483648, Math.min(2147483647, Math.round(v))));
+};
+
+S7.prototype.findTag = function (name, prog) {
+  var tags = (prog || this.prog).tags, u = String(name).toLowerCase();
+  for (var i = 0; i < tags.length; i++) if (tags[i].name.toLowerCase() === u) return tags[i];
+  return null;
+};
+
+// Tiempo IEC: T#5s, T#500ms, T#1m30s, T#2s_500ms  → milisegundos
+function s7Time(t) {
+  var s = String(t).toUpperCase().replace(/^T(IME)?#/, '').replace(/_/g, '');
+  var re = /(\d+(?:\.\d+)?)(MS|S|M|H|D)/g, m, tot = 0, any = false, rest = s;
+  while ((m = re.exec(s))) { any = true; var v = +m[1]; tot += m[2] === 'MS' ? v : m[2] === 'S' ? v * 1000 : m[2] === 'M' ? v * 60000 : m[2] === 'H' ? v * 3600000 : v * 86400000; }
+  rest = s.replace(re, '');
+  if (!any || rest) return null;
+  return Math.round(tot);
+}
+function s7TimeTxt(ms) {
+  ms = Math.max(0, Math.round(ms));
+  if (ms === 0) return 'T#0ms';
+  var out = 'T#', h = Math.floor(ms / 3600000); ms -= h * 3600000;
+  var mi = Math.floor(ms / 60000); ms -= mi * 60000;
+  var s = Math.floor(ms / 1000); ms -= s * 1000;
+  if (h) out += h + 'h'; if (mi) out += mi + 'm'; if (s) out += s + 's'; if (ms) out += ms + 'ms';
+  return out;
+}
+
+// Resuelve un operando → { get(), set(v), type, txt, isConst }
+//  ctx: { prog, insts (nombres de instancia válidos) }
+S7.prototype.operand = function (str, ctx) {
+  var self = this, s = String(str === undefined ? '' : str).trim();
+  if (!s) throw new Error('falta el operando');
+  var U = s.toUpperCase();
+  if (U === 'TRUE' || U === 'FALSE') { var bv = U === 'TRUE'; return { get: function () { return bv; }, type: 'Bool', isConst: true, txt: U }; }
+  if (/^T(IME)?#/i.test(s)) { var ms = s7Time(s); if (ms === null) throw new Error('tiempo no válido «' + s + '» (ejemplo: T#5s, T#500ms)'); return { get: function () { return ms; }, type: 'Time', isConst: true, txt: s7TimeTxt(ms) }; }
+  if (/^[-+]?\d+(\.\d+)?([eE][-+]?\d+)?$/.test(s) || /^[-+]?\d+,\d+$/.test(s)) { var n = +s.replace(',', '.'); var real = /[.,eE]/.test(s); return { get: function () { return n; }, type: real ? 'Real' : 'Int', isConst: true, txt: s }; }
+  var a = s7ParseAddr(s);
+  if (a) {
+    var tg = null;
+    (ctx.prog.tags || []).forEach(function (t) { var ta = s7ParseAddr(t.addr); if (ta && ta.area === a.area && ta.byte === a.byte && ta.size === a.size && (a.size || ta.bit === a.bit)) tg = t; });
+    var ty = tg ? tg.type : (a.size === 4 && ctx.hint === 'Real' ? 'Real' : s7DefType(a));
+    if (a.byte + Math.max(1, a.size) > this.areaSize(a.area)) throw new Error('la dirección ' + s7AddrTxt(a) + ' está fuera del área de memoria');
+    return { get: function () { return self.rd(a, ty); }, set: function (v) { self.wr(a, ty, v); }, type: ty, addr: a, txt: s7AddrTxt(a), tag: tg ? tg.name : null };
+  }
+  // "Nombre" o Nombre, con miembro opcional .Q .ET .CV
+  var m = /^"([^"]+)"(?:\.([A-Za-z_]\w*))?$/.exec(s) || /^([A-Za-z_][\w]*)(?:\.([A-Za-z_]\w*))?$/.exec(s);
+  if (!m) throw new Error('operando no válido «' + s + '»');
+  var name = m[1], mem = m[2];
+  if (mem) {
+    var iname = null;
+    Object.keys(ctx.insts || {}).forEach(function (k) { if (k.toLowerCase() === name.toLowerCase()) iname = k; });
+    if (!iname) throw new Error('«' + name + '» no es un DB de instancia de temporizador o contador');
+    var M = mem.toUpperCase(), kind = ctx.insts[iname];
+    var ok = kind === 'tim' ? ['Q', 'ET', 'IN', 'PT'] : ['Q', 'CV', 'PV', 'CU', 'CD', 'QU', 'QD'];
+    if (ok.indexOf(M) < 0) throw new Error('el DB «' + iname + '» no tiene el miembro .' + mem + ' (tiene: ' + ok.join(', ') + ')');
+    var ty2 = (M === 'Q' || M === 'IN' || M === 'CU' || M === 'CD' || M === 'QU' || M === 'QD') ? 'Bool' : (kind === 'tim' ? 'Time' : 'Int');
+    return { get: function () { var o = self.inst[iname]; return o ? (ty2 === 'Bool' ? !!o[M] : (+o[M] || 0)) : (ty2 === 'Bool' ? false : 0); }, type: ty2, txt: '"' + iname + '".' + M, isInst: true };
+  }
+  var t = this.findTag(name, ctx.prog);
+  if (!t) throw new Error('la variable «' + name + '» no está en la tabla de variables PLC');
+  var ta2 = s7ParseAddr(t.addr);
+  if (!ta2) throw new Error('la variable «' + t.name + '» no tiene una dirección válida');
+  return { get: function () { return self.rd(ta2, t.type); }, set: function (v) { self.wr(ta2, t.type, v); }, type: t.type, addr: ta2, txt: '"' + t.name + '"', tag: t.name };
+};
+
+// Comprueba la tabla de variables
+S7.prototype.checkTags = function (prog) {
+  var errs = [], seen = {}, used = [];
+  prog.tags.forEach(function (t, i) {
+    var w = 'Variable ' + (i + 1) + (t.name ? ' «' + t.name + '»' : '') + ': ';
+    if (!t.name || !/^[A-Za-zÁÉÍÓÚÑáéíóúñ_][\wÁÉÍÓÚÑáéíóúñ]*$/.test(t.name)) errs.push(w + 'nombre no válido (letras, números y _; sin espacios).');
+    else if (seen[t.name.toLowerCase()]) errs.push(w + 'nombre repetido.');
+    seen[(t.name || '').toLowerCase()] = 1;
+    var a = s7ParseAddr(t.addr);
+    if (!a) { errs.push(w + 'dirección no válida «' + (t.addr || '') + '» (ejemplos: %I0.0, %Q0.5, %M10.0, %MW20, %MD24, %IW64).'); return; }
+    if (S7_TYPES.indexOf(t.type) < 0) errs.push(w + 'tipo de datos no válido.');
+    else if (!s7TypeOk(t.type, a)) errs.push(w + 'el tipo ' + t.type + ' no encaja con ' + s7AddrTxt(a) + (t.type === 'Bool' ? ' (un Bool va en un bit: %M10.0)' : t.type === 'Int' || t.type === 'Word' ? ' (un Int ocupa una palabra: %MW…, %IW…)' : ' (un ' + t.type + ' ocupa una doble palabra: %MD…)') + '.');
+    if (a.area === 'I' && a.size === 0 && S7_DI.indexOf('I' + a.byte + '.' + a.bit) < 0) errs.push(w + 'la CPU 1214C solo tiene entradas %I0.0…%I0.7 y %I1.0…%I1.5.');
+    if (a.area === 'Q' && a.size === 0 && S7_DQ.indexOf('Q' + a.byte + '.' + a.bit) < 0) errs.push(w + 'la CPU 1214C solo tiene salidas %Q0.0…%Q0.7 y %Q1.0…%Q1.1.');
+    if (a.area === 'I' && a.size === 2 && a.byte !== 64 && a.byte !== 66 && a.byte !== 0) errs.push(w + 'las entradas analógicas integradas son %IW64 (AI0) y %IW66 (AI1).');
+    // solapes entre variables (p. ej. %MW10 y %M11.0)
+    var lo = a.byte, hi = a.byte + Math.max(1, a.size) - 1;
+    used.forEach(function (u) {
+      if (u.a.area !== a.area || hi < u.lo || lo > u.hi) return;
+      if (a.size === 0 && u.a.size === 0 && a.bit !== u.a.bit) return;
+      errs.push(w + 'se solapa en memoria con «' + u.name + '» (' + s7AddrTxt(u.a) + ').');
+    });
+    used.push({ a: a, lo: lo, hi: hi, name: t.name });
+  });
+  return errs;
+};
+
+// Nombres de instancia que usa el programa
+function s7Insts(prog) {
+  var o = {};
+  prog.nets.forEach(function (n) { Object.keys(n.cells).forEach(function (k) { var c = n.cells[k], d = KOP[c.t]; if (d && (d.tim || d.cnt) && c.inst) o[c.inst] = d.tim ? 'tim' : 'cnt'; }); });
+  return o;
+}
+
+// Compila: devuelve la lista de errores. Si no hay, deja el programa listo en this.compiled
+S7.prototype.compile = function (prog) {
+  var self = this, errs = this.checkTags(prog), insts = s7Insts(prog), instUse = {}, out = [];
+  prog.nets.forEach(function (net, ni) {
+    var cells = [], W = 'Segmento ' + (ni + 1);
+    var hasAny = Object.keys(net.cells).length > 0;
+    for (var c = 0; c < net.cols; c++) for (var r = 0; r < net.rows; r++) {
+      var cell = net.cells[r + ',' + c]; if (!cell) continue;
+      var d = KOP[cell.t], where = W + ', fila ' + (r + 1) + ', columna ' + (c + 1) + ' (' + cell.t + '): ';
+      if (!d) { errs.push(where + 'instrucción desconocida.'); continue; }
+      var x = { r: r, c: c, t: cell.t, cell: cell, key: r + ',' + c };
+      try {
+        var ctx = { prog: prog, insts: insts };
+        if (d.kind === 'c' || d.kind === 'coil') {
+          if (cell.t === 'CMP') {
+            var dt = cell.dt || 'Int'; ctx.hint = dt;
+            x.a = self.operand(cell.p && cell.p.IN1, ctx); x.b = self.operand(cell.p && cell.p.IN2, ctx);
+            if (x.a.type === 'Bool' || x.b.type === 'Bool') throw new Error('el comparador necesita valores numéricos, no Bool');
+            x.op = CMP_OPS.indexOf(cell.op) >= 0 ? cell.op : '==';
+          } else if (!d.noOp) {
+            x.o = self.operand(cell.op, ctx);
+            if (x.o.type !== 'Bool') throw new Error('«' + cell.op + '» es de tipo ' + x.o.type + ': aquí hace falta un Bool (un bit)');
+            if (d.kind === 'coil') { if (!x.o.set) throw new Error('no se puede escribir en ' + x.o.txt); if (x.o.addr && x.o.addr.area === 'I') throw new Error('una bobina no puede escribir en una entrada (' + x.o.txt + '): las entradas las pone el cableado'); }
+          }
+        } else if (d.kind === 'box') {
+          if (d.ff) {
+            x.o = self.operand(cell.op, ctx);
+            if (x.o.type !== 'Bool' || !x.o.set) throw new Error('el biestable necesita un bit (Bool) encima del cuadro');
+          }
+          if (d.tim || d.cnt) {
+            if (!cell.inst) throw new Error('falta el DB de instancia (nombre encima del cuadro)');
+            if (instUse[cell.inst.toLowerCase()]) throw new Error('el DB de instancia «' + cell.inst + '» ya lo usa otro cuadro (' + instUse[cell.inst.toLowerCase()] + '): cada temporizador o contador necesita el suyo');
+            instUse[cell.inst.toLowerCase()] = W + ' fila ' + (r + 1);
+            if (self.findTag(cell.inst, prog)) throw new Error('el nombre de instancia «' + cell.inst + '» ya es una variable PLC');
+          }
+          x.p = {};
+          var hint = (cell.t === 'NORM_X' ? null : cell.dt) || null;
+          d.par.forEach(function (pp) {
+            var v = cell.p ? cell.p[pp[0]] : '';
+            var optional = pp[2] === 'out' && (d.tim || d.cnt);
+            if ((v === undefined || v === '') && optional) return;
+            var h2 = hint;
+            if (cell.t === 'NORM_X') h2 = pp[0] === 'OUT' ? 'Real' : (cell.dt || 'Int');
+            if (cell.t === 'SCALE_X') h2 = pp[0] === 'VALUE' ? 'Real' : (cell.dt || 'Int');
+            ctx.hint = h2;
+            var o;
+            try { o = self.operand(v, ctx); } catch (e) { throw new Error(pp[0] + ': ' + e.message); }
+            if (pp[1] === 'bool' && o.type !== 'Bool') throw new Error(pp[0] + ' tiene que ser un Bool');
+            if (pp[1] === 'num' && o.type === 'Bool') throw new Error(pp[0] + ' tiene que ser un número, no un Bool');
+            if (pp[1] === 'time' && pp[2] === 'in' && !(o.type === 'Time' || o.type === 'DInt')) throw new Error(pp[0] + ' tiene que ser un tiempo (T#5s) o una variable Time/DInt');
+            if (pp[2] === 'out' && (!o.set || o.isConst)) throw new Error(pp[0] + ' es una salida: tiene que ser una variable');
+            if (pp[2] === 'out' && o.addr && o.addr.area === 'I') throw new Error(pp[0] + ' no puede escribir en una entrada');
+            if (cell.t === 'NORM_X' && pp[0] === 'OUT' && o.type !== 'Real') throw new Error('la salida OUT de NORM_X es Real: usa una variable Real (%MD…)');
+            if (cell.t === 'SCALE_X' && pp[0] === 'VALUE' && o.type !== 'Real' && !o.isConst) throw new Error('la entrada VALUE de SCALE_X es Real (la salida de NORM_X)');
+            x.p[pp[0]] = o;
+          });
+        }
+      } catch (e) { errs.push(where + e.message); }
+      cells.push(x);
+    }
+    // bobinas: deben recibir corriente desde la izquierda
+    for (var r2 = 0; r2 < net.rows; r2++) for (var c2 = 0; c2 < net.cols; c2++) {
+      var ce = net.cells[r2 + ',' + c2];
+      if (ce && KOP[ce.t] && KOP[ce.t].kind === 'coil' && c2 === 0) errs.push(W + ', fila ' + (r2 + 1) + ': una bobina no puede ir pegada a la barra de la izquierda; pon delante al menos un contacto.');
+    }
+    if (hasAny) {
+      var hasOut = Object.keys(net.cells).some(function (k) { var d2 = KOP[net.cells[k].t]; return d2 && (d2.kind === 'coil' || d2.kind === 'box'); });
+      if (!hasOut) errs.push(W + ': no tiene ninguna bobina ni cuadro; el segmento no hace nada.');
+    }
+    out.push({ net: net, cells: cells });
+  });
+  return { errs: errs, code: out };
+};
+
+// Carga el programa en la CPU (como «Cargar en dispositivo»)
+S7.prototype.download = function () {
+  var res = this.compile(this.prog);
+  this.err = res.errs;
+  if (res.errs.length) return res.errs;
+  this.loaded = res.code;
+  this.loadedJSON = JSON.stringify(this.prog);
+  this.loadedProg = JSON.parse(this.loadedJSON);
+  this.resetData();
+  return [];
+};
+S7.prototype.modified = function () { return !this.loaded || JSON.stringify(this.prog) !== this.loadedJSON; };
+S7.prototype.resetData = function () {
+  // paso STOP → RUN: las marcas y los DB no remanentes se ponen a cero
+  this.M = new DataView(new ArrayBuffer(1024));
+  this.Q = new DataView(new ArrayBuffer(128));
+  this.inst = {}; this.edge = {}; this.mon = {};
+};
+S7.prototype.setRun = function (on) {
+  if (on && !this.loaded) return 'No hay programa cargado en la CPU: pulsa «Cargar en dispositivo».';
+  if (on && !this.run) this.resetData();
+  this.run = !!on;
+  if (!on) this.Q = new DataView(new ArrayBuffer(128));
+  return '';
+};
+
+// Ciclo: lee entradas → ejecuta OB1 → actualiza salidas
+//  inp: { di: [14 bool], ai: [V0, V1] }
+S7.prototype.cycle = function (inp, dt) {
+  var I = this.I, k;
+  this.di = inp.di || []; this.ai = inp.ai || [0, 0];
+  for (k = 0; k < S7_DI.length; k++) { var a = s7ParseAddr(S7_DI[k]); this.wr(a, 'Bool', !!this.di[k]); }
+  for (k = 0; k < 2; k++) {
+    var v = +this.ai[k] || 0;
+    var raw = v >= 11.759 ? 32767 : Math.round(Math.max(0, v) / 10 * S7_AI_FULL);
+    I.setInt16(64 + 2 * k, raw);
+  }
+  if (!this.run || !this.loaded) return;
+  var self = this;
+  this.loaded.forEach(function (n, ni) { self.execNet(n, ni, dt); });
+  this.scan++;
+};
+S7.prototype.execNet = function (n, ni, dt) {
+  var net = n.net, rows = net.rows, cols = net.cols, self = this;
+  var mon = this.mon[ni] = { cell: {}, node: {} };
+  var node = []; for (var r = 0; r < rows; r++) node.push(true);    // barra izquierda
+  var ci = 0;
+  for (var c = 0; c < cols; c++) {
+    var outv = [];
+    for (r = 0; r < rows; r++) outv.push(null);
+    while (ci < n.cells.length && n.cells[ci].c === c) {
+      var x = n.cells[ci++];
+      var inn = c === 0 ? true : node[x.r];
+      var o = this.execCell(x, inn, dt, ni);
+      outv[x.r] = o;
+      mon.cell[x.key] = { i: inn, o: o };
+    }
+    // nodos de la frontera c+1, unidos por ramas verticales
+    var nv = [];
+    for (r = 0; r < rows; r++) nv.push(!!outv[r]);
+    var r0 = 0;
+    while (r0 < rows) {
+      var r1 = r0;
+      while (r1 < rows - 1 && net.vl[r1 + ',' + (c + 1)]) r1++;
+      var any = false;
+      for (var q = r0; q <= r1; q++) if (outv[q]) any = true;
+      for (q = r0; q <= r1; q++) { nv[q] = any; mon.node[q + ',' + (c + 1)] = any; }
+      r0 = r1 + 1;
+    }
+    node = nv;
+  }
+};
+S7.prototype.execCell = function (x, inn, dt, ni) {
+  var self = this, ek = ni + ':' + x.key;
+  switch (x.t) {
+    case 'W': return inn;
+    case 'NO': return inn && !!x.o.get();
+    case 'NC': return inn && !x.o.get();
+    case 'NOT': return !inn;
+    case 'P': case 'N': {
+      var cur = !!x.o.get(), prev = this.edge[ek];
+      this.edge[ek] = cur;
+      if (prev === undefined) prev = cur;
+      return inn && (x.t === 'P' ? (cur && !prev) : (!cur && prev));
+    }
+    case 'CMP': {
+      var p = +x.a.get(), q = +x.b.get(), r;
+      switch (x.op) { case '==': r = p === q; break; case '<>': r = p !== q; break; case '>': r = p > q; break; case '>=': r = p >= q; break; case '<': r = p < q; break; default: r = p <= q; }
+      return inn && r;
+    }
+    case 'COIL': x.o.set(inn); return inn;
+    case 'NCOIL': x.o.set(!inn); return inn;
+    case 'S': if (inn) x.o.set(true); return inn;
+    case 'R': if (inn) x.o.set(false); return inn;
+    case 'SR': { var rr = !!x.p.R1.get(); if (inn) x.o.set(true); if (rr) x.o.set(false); return !!x.o.get(); }
+    case 'RS': { var ss = !!x.p.S1.get(); if (inn) x.o.set(false); if (ss) x.o.set(true); return !!x.o.get(); }
+    case 'TON': case 'TOF': case 'TP': {
+      var s = this.inst[x.cell.inst] || (this.inst[x.cell.inst] = { IN: false, PT: 0, ET: 0, Q: false, prev: false });
+      var pt = Math.max(0, +x.p.PT.get() || 0), add = dt * 1000;
+      s.PT = pt;
+      if (x.t === 'TON') { if (inn) s.ET = Math.min(pt, s.ET + add); else s.ET = 0; s.Q = inn && s.ET >= pt; }
+      else if (x.t === 'TOF') { if (inn) { s.ET = 0; s.Q = true; } else if (s.Q) { s.ET = Math.min(pt, s.ET + add); if (s.ET >= pt) s.Q = false; } }
+      else { if (inn && !s.prev && !s.Q) { s.Q = true; s.ET = 0; } if (s.Q) { s.ET = Math.min(pt, s.ET + add); if (s.ET >= pt) s.Q = false; } else if (!inn) s.ET = 0; }
+      s.IN = inn; s.prev = inn;
+      if (x.p.ET) x.p.ET.set(s.ET);
+      return s.Q;
+    }
+    case 'CTU': case 'CTD': {
+      var k = this.inst[x.cell.inst] || (this.inst[x.cell.inst] = { CV: 0, PV: 0, Q: false, prev: false });
+      var pv = Math.round(+x.p.PV.get() || 0); k.PV = pv;
+      if (x.t === 'CTU') { k.CU = inn; if (x.p.R.get()) k.CV = 0; else if (inn && !k.prev && k.CV < 32767) k.CV++; k.Q = k.CV >= pv; }
+      else { k.CD = inn; if (x.p.LD.get()) k.CV = pv; else if (inn && !k.prev && k.CV > -32768) k.CV--; k.Q = k.CV <= 0; }
+      k.prev = inn;
+      if (x.p.CV) x.p.CV.set(k.CV);
+      return k.Q;
+    }
+    case 'MOVE': if (inn) x.p.OUT1.set(x.p.IN.get()); return inn;
+    case 'ADD': if (inn) x.p.OUT.set(+x.p.IN1.get() + +x.p.IN2.get()); return inn;
+    case 'SUB': if (inn) x.p.OUT.set(+x.p.IN1.get() - +x.p.IN2.get()); return inn;
+    case 'MUL': if (inn) x.p.OUT.set(+x.p.IN1.get() * +x.p.IN2.get()); return inn;
+    case 'DIV': {
+      if (!inn) return false;
+      var den = +x.p.IN2.get();
+      if (den === 0) return false;     // ENO = 0 al dividir por cero
+      var dv = +x.p.IN1.get() / den;
+      if ((x.cell.dt || 'Int') !== 'Real') dv = dv < 0 ? Math.ceil(dv) : Math.floor(dv);
+      x.p.OUT.set(dv); return true;
+    }
+    case 'NORM_X': { if (!inn) return false; var mn = +x.p.MIN.get(), mx = +x.p.MAX.get(); if (mx === mn) return false; x.p.OUT.set((+x.p.VALUE.get() - mn) / (mx - mn)); return true; }
+    case 'SCALE_X': { if (!inn) return false; var a0 = +x.p.MIN.get(), a1 = +x.p.MAX.get(); x.p.OUT.set(+x.p.VALUE.get() * (a1 - a0) + a0); return true; }
+  }
+  return false;
+};
+S7.prototype.outputs = function () {
+  var q = [];
+  for (var k = 0; k < S7_DQ.length; k++) q.push(this.run ? !!this.rd(s7ParseAddr(S7_DQ[k]), 'Bool') : false);
+  return q;
+};
+// Lee/escribe una variable por nombre (HMI, tabla de observación)
+S7.prototype.readTag = function (name) {
+  try { var o = this.operand(name, { prog: this.loadedProg || this.prog, insts: s7Insts(this.loadedProg || this.prog) }); return o.get(); } catch (e) { return null; }
+};
+S7.prototype.writeTag = function (name, v) {
+  try { var o = this.operand(name, { prog: this.loadedProg || this.prog, insts: {} }); if (o.set && !(o.addr && o.addr.area === 'I')) { o.set(v); return true; } } catch (e) { }
+  return false;
+};
+// Nombre libre para un DB de instancia: IEC_Timer_0_DB, IEC_Timer_0_DB_1…
+S7.prototype.newInst = function (kind) {
+  var base = kind === 'cnt' ? 'IEC_Counter_0_DB' : 'IEC_Timer_0_DB', used = s7Insts(this.prog), n = 0, name = base;
+  var has = function (nm) { return Object.keys(used).some(function (k) { return k.toLowerCase() === nm.toLowerCase(); }); };
+  while (has(name)) { n++; name = base + '_' + n; }
+  return name;
+};
+
+if (typeof module !== 'undefined') module.exports = { S7: S7, KOP: KOP, s7ParseAddr: s7ParseAddr, s7Time: s7Time };
+
+// ============================================================
+//  PROGRAMAS KOP DE EJEMPLO PARA EL S7-1200
+// ============================================================
+function KC(t, op, extra) { var c = { t: t }; if (op !== undefined && op !== null) c.op = op; for (var k in extra || {}) c[k] = extra[k]; return c; }
+function KNET(title, comment, rows, list, vl) {
+  var n = { title: title, comment: comment || '', rows: rows, cols: 7, cells: {}, vl: {} };
+  list.forEach(function (e) { n.cells[e[0] + ',' + e[1]] = e[2]; });
+  (vl || []).forEach(function (k) { n.vl[k] = true; });
+  return n;
+}
+function KWIRE(r, c0, c1) { var o = []; for (var c = c0; c <= c1; c++) o.push([r, c, KC('W')]); return o; }
+function KT(name, type, addr, comment) { return { name: name, type: type, addr: addr, comment: comment || '' }; }
+
+function S7_PROG_MONTACARGAS() {
+  return {
+    tags: [
+      KT('PP', 'Bool', '%I0.0', 'Pulsador de paro (contacto NC 11-12: vale 1 sin pulsar)'),
+      KT('PS1', 'Bool', '%I0.1', 'Pulsador subir, botonera 1'),
+      KT('PB1', 'Bool', '%I0.2', 'Pulsador bajar, botonera 1'),
+      KT('PS2', 'Bool', '%I0.3', 'Pulsador subir, botonera 2'),
+      KT('PB2', 'Bool', '%I0.4', 'Pulsador bajar, botonera 2'),
+      KT('FC1', 'Bool', '%I0.5', 'Final de carrera abajo (planta baja)'),
+      KT('FC2', 'Bool', '%I0.6', 'Final de carrera arriba (planta alta)'),
+      KT('Peso_raw', 'Int', '%IW64', 'Sensor de peso 0…10 V en AI0 (0…27648)'),
+      KT('V20_Subir', 'Bool', '%Q0.0', 'DI1 del V20: ON/OFF1 (P0701 = 1)'),
+      KT('V20_Bajar', 'Bool', '%Q0.1', 'DI2 del V20: ON inverso/OFF1 (P0702 = 2)'),
+      KT('V20_20Hz', 'Bool', '%Q0.2', 'DI3 del V20: frecuencia fija 1 = P1001 (P0703 = 15)'),
+      KT('V20_45Hz', 'Bool', '%Q0.3', 'DI4 del V20: frecuencia fija 2 = P1002 (P0704 = 16)'),
+      KT('PV', 'Bool', '%Q0.5', 'Piloto verde: subiendo'),
+      KT('PR', 'Bool', '%Q0.6', 'Piloto rojo: bajando'),
+      KT('Subiendo', 'Bool', '%M0.0', 'Memoria de subida'),
+      KT('Bajando', 'Bool', '%M0.1', 'Memoria de bajada'),
+      KT('Marcha', 'Bool', '%M0.2', 'Subiendo o bajando'),
+      KT('Rapido', 'Bool', '%M0.3', 'Han pasado 5 s: 45 Hz'),
+      KT('PesoOK', 'Bool', '%M0.4', 'Peso < 6000 g'),
+      KT('HMI_Subir', 'Bool', '%M10.0', 'Botón SUBIR de la HMI'),
+      KT('HMI_Bajar', 'Bool', '%M10.1', 'Botón BAJAR de la HMI'),
+      KT('HMI_Paro', 'Bool', '%M10.2', 'Botón PARO de la HMI'),
+      KT('Peso_norm', 'Real', '%MD20', 'Peso normalizado 0,0…1,0'),
+      KT('Peso_g', 'Int', '%MW30', 'Peso en gramos'),
+      KT('Vel_Hz', 'Int', '%MW32', 'Frecuencia pedida al V20 (para la HMI)')
+    ],
+    nets: [
+      KNET('Peso de la cabina en gramos', 'AI0: 0…10 V = 0…27648 = 0…8000 g', 1, [
+        [0, 0, KC('NORM_X', null, { dt: 'Int', p: { MIN: '0', VALUE: '"Peso_raw"', MAX: '27648', OUT: '"Peso_norm"' } })],
+        [0, 1, KC('SCALE_X', null, { dt: 'Int', p: { MIN: '0', VALUE: '"Peso_norm"', MAX: '8000', OUT: '"Peso_g"' } })]
+      ]),
+      KNET('Peso permitido', 'Solo funciona si el peso es menor de 6000 g', 1, [
+        [0, 0, KC('CMP', null, { op: '<', dt: 'Int', p: { IN1: '"Peso_g"', IN2: '6000' } })]
+      ].concat(KWIRE(0, 1, 5), [[0, 6, KC('COIL', '"PesoOK"')]])),
+      KNET('Subir', 'PS1, PS2 o la HMI. Se para con PP, HMI_Paro o FC2. No sube si está bajando.', 4, [
+        [0, 0, KC('NO', '"PS1"')], [1, 0, KC('NO', '"PS2"')], [2, 0, KC('NO', '"HMI_Subir"')], [3, 0, KC('NO', '"Subiendo"')],
+        [0, 1, KC('NO', '"PesoOK"')], [3, 1, KC('W')],
+        [0, 2, KC('NO', '"PP"')], [0, 3, KC('NC', '"HMI_Paro"')], [0, 4, KC('NC', '"FC2"')], [0, 5, KC('NC', '"Bajando"')],
+        [0, 6, KC('COIL', '"Subiendo"')]
+      ], ['0,1', '1,1', '0,2', '1,2', '2,2']),
+      KNET('Bajar', 'PB1, PB2 o la HMI. Se para con PP, HMI_Paro o FC1. No baja si está subiendo.', 4, [
+        [0, 0, KC('NO', '"PB1"')], [1, 0, KC('NO', '"PB2"')], [2, 0, KC('NO', '"HMI_Bajar"')], [3, 0, KC('NO', '"Bajando"')],
+        [0, 1, KC('NO', '"PesoOK"')], [3, 1, KC('W')],
+        [0, 2, KC('NO', '"PP"')], [0, 3, KC('NC', '"HMI_Paro"')], [0, 4, KC('NC', '"FC1"')], [0, 5, KC('NC', '"Subiendo"')],
+        [0, 6, KC('COIL', '"Bajando"')]
+      ], ['0,1', '1,1', '0,2', '1,2', '2,2']),
+      KNET('Marcha y paso de 20 Hz a 45 Hz', '5 s a 20 Hz (los primeros segundos acelerando) y después 45 Hz', 2, [
+        [0, 0, KC('NO', '"Subiendo"')], [1, 0, KC('NO', '"Bajando"')],
+        [0, 1, KC('TON', null, { inst: 'T_Arranque', p: { PT: 'T#5s', ET: '' } })]
+      ].concat(KWIRE(0, 2, 5), KWIRE(1, 1, 5), [[0, 6, KC('COIL', '"Rapido"')], [1, 6, KC('COIL', '"Marcha"')]]), ['0,1']),
+      KNET('Órdenes al V20 y pilotos', 'Q0.0 → DI1 (subir), Q0.1 → DI2 (bajar). PV verde subiendo, PR rojo bajando.', 4, [
+        [0, 0, KC('NO', '"Subiendo"')], [2, 0, KC('NO', '"Bajando"')],
+        [0, 6, KC('COIL', '"V20_Subir"')], [1, 6, KC('COIL', '"PV"')], [2, 6, KC('COIL', '"V20_Bajar"')], [3, 6, KC('COIL', '"PR"')]
+      ].concat(KWIRE(0, 1, 5), KWIRE(2, 1, 5)), ['0,6', '2,6']),
+      KNET('Selección de velocidad', 'Q0.2 → DI3 (P1001 = 20 Hz), Q0.3 → DI4 (P1002 = 45 Hz). Nunca las dos a la vez: con P1016 = 1 se sumarían.', 2, [
+        [0, 0, KC('NO', '"Marcha"')], [0, 1, KC('NC', '"Rapido"')], [1, 0, KC('NO', '"Marcha"')], [1, 1, KC('NO', '"Rapido"')],
+        [0, 6, KC('COIL', '"V20_20Hz"')], [1, 6, KC('COIL', '"V20_45Hz"')]
+      ].concat(KWIRE(0, 2, 5), KWIRE(1, 2, 5))),
+      KNET('Velocidad para la HMI', 'El V20 no tiene PROFINET: la HMI muestra la frecuencia que pide el PLC.', 3, [
+        [0, 0, KC('NO', '"V20_20Hz"')], [1, 0, KC('NO', '"V20_45Hz"')], [2, 0, KC('NC', '"Marcha"')],
+        [0, 1, KC('MOVE', null, { p: { IN: '20', OUT1: '"Vel_Hz"' } })],
+        [1, 1, KC('MOVE', null, { p: { IN: '45', OUT1: '"Vel_Hz"' } })],
+        [2, 1, KC('MOVE', null, { p: { IN: '0', OUT1: '"Vel_Hz"' } })]
+      ])
+    ]
+  };
+}
+
+// Pantalla HMI de ejemplo (KTP700 Basic, 800 × 480)
+function HMI_MONTACARGAS() {
+  return [
+    { t: 'text', x: 20, y: 14, w: 760, h: 40, txt: 'MONTACARGAS', col: '#1c5d99' },
+    { t: 'btn', x: 40, y: 90, w: 200, h: 80, txt: '▲ SUBIR', tag: 'HMI_Subir', col: '#2b8a3e' },
+    { t: 'btn', x: 40, y: 200, w: 200, h: 80, txt: '▼ BAJAR', tag: 'HMI_Bajar', col: '#c92a2a' },
+    { t: 'btn', x: 40, y: 310, w: 200, h: 80, txt: '■ PARO', tag: 'HMI_Paro', col: '#495057' },
+    { t: 'up', x: 300, y: 90, w: 120, h: 130, txt: 'Subiendo', tag: 'Subiendo', col: '#2f9e44' },
+    { t: 'down', x: 300, y: 250, w: 120, h: 130, txt: 'Bajando', tag: 'Bajando', col: '#e03131' },
+    { t: 'num', x: 470, y: 100, w: 290, h: 70, txt: 'Velocidad', tag: 'Vel_Hz', unit: 'Hz', col: '#1c5d99' },
+    { t: 'bar', x: 470, y: 200, w: 290, h: 50, txt: 'Velocidad', tag: 'Vel_Hz', max: 50, col: '#1c7ed6' },
+    { t: 'num', x: 470, y: 280, w: 290, h: 70, txt: 'Peso', tag: 'Peso_g', unit: 'g', col: '#5f3dc4' },
+    { t: 'lamp', x: 470, y: 380, w: 290, h: 50, txt: 'Peso correcto', tag: 'PesoOK', col: '#2f9e44' }
+  ];
+}
+
+// Cableado del reto (según el esquema de clase): componentes y cables
+function RETO_MONTACARGAS_CIRC() {
+  function Cm(id, type, x, y, extra) { var c = { id: id, type: type, x: x, y: y, state: false }; for (var k in extra || {}) c[k] = extra[k]; return c; }
+  function Wr(a, b) { return { a: a, b: b }; }
+  var comps = [
+    Cm('PP', 'pbNC', 1180, 70), Cm('PS1', 'pbNO', 1295, 70), Cm('PB1', 'pbNO', 1410, 70), Cm('PS2', 'pbNO', 1525, 70), Cm('PB2', 'pbNO', 1640, 70),
+    Cm('FC1', 'fc', 1755, 70, { at: 'bottom' }), Cm('FC2', 'fc', 1870, 70, { at: 'top' }),
+    Cm('PLC_1', 's7', 1180, 260),
+    Cm('PV', 'lamp', 1400, 520), Cm('PR', 'lamp', 1520, 520),
+    Cm('B1', 'wsens', 1180, 520),
+    Cm('MC1', 'lift', 2050, 60),
+    Cm('HMI_1', 'hmi', 1660, 520)
+  ];
+  var w = [];
+  ['PP:1', 'PS1:1', 'PB1:1', 'PS2:1', 'PB2:1', 'FC1:13', 'FC2:13'].forEach(function (t) { w.push(Wr('PLC_1:L+', t)); });
+  [['PP:2', 'I0.0'], ['PS1:2', 'I0.1'], ['PB1:2', 'I0.2'], ['PS2:2', 'I0.3'], ['PB2:2', 'I0.4'], ['FC1:14', 'I0.5'], ['FC2:14', 'I0.6']].forEach(function (p) { w.push(Wr(p[0], 'PLC_1:' + p[1])); });
+  w.push(Wr('PLC_1:1M', 'PLC_1:M'));
+  [['Q0.0', '8'], ['Q0.1', '9'], ['Q0.2', '10'], ['Q0.3', '11']].forEach(function (p) { w.push(Wr('PLC_1:' + p[0], 'V20:' + p[1])); });
+  w.push(Wr('V20:13', 'PLC_1:1L'), Wr('V20:12', 'V20:14'), Wr('PLC_1:M', 'V20:12'));
+  w.push(Wr('PLC_1:L+', 'PLC_1:2L'), Wr('PLC_1:Q0.5', 'PV:1'), Wr('PV:2', 'PLC_1:M'), Wr('PLC_1:Q0.6', 'PR:1'), Wr('PR:2', 'PLC_1:M'));
+  w.push(Wr('V20:13', 'B1:+'), Wr('B1:-', 'V20:14'), Wr('B1:OUT', 'PLC_1:AI0'), Wr('PLC_1:2M', 'V20:14'));
+  return { comps: comps, wires: w };
+}
+var RETO_PARAMS = [['P0003', 3], ['P0700', 2], ['P1000', 3], ['P0701', 1], ['P0702', 2], ['P0703', 15], ['P0704', 16], ['P1016', 1], ['P1001', 20], ['P1002', 45], ['P1120', 2], ['P1121', 2]];
 
 // ============================================================
 //  PANEL BOP INTEGRADO (máquina de estados de menús)
@@ -2805,6 +3595,7 @@ function initBopKeys() {
   document.addEventListener('keydown', function (e) {
     var t = e.target.tagName;
     if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT' || e.ctrlKey || e.altKey || e.metaKey) return;
+    if ($('view-s7') && $('view-s7').classList.contains('on')) return;   // en el editor KOP las teclas son del editor
     if ((e.key === 'Delete' || e.key === 'Backspace') && WIRE.selWire !== null) { deleteSelectedWire(); e.preventDefault(); return; }
     if (e.key === 'h' || e.key === 'H') { if (!e.repeat) { b.press('M'); b.press('OK'); b.release('OK'); b.release('M'); } e.preventDefault(); return; }
     var k = map[e.key]; if (!k) return;
@@ -2903,6 +3694,11 @@ function drawLoadShape() {
   if (L === 'fan') { for (var i = 0; i < 4; i++) sv('path', { d: 'M0 0 C 10 -12, 30 -14, 40 -4 C 28 2, 12 4, 0 0', fill: '#4dabf7', transform: 'rotate(' + i * 90 + ')' }, MOT.rot); sv('circle', { r: 6, fill: '#1c7ed6' }, MOT.rot); }
   else if (L === 'flywheel') { sv('circle', { r: 44, fill: '#868e96' }, MOT.rot); sv('circle', { r: 34, fill: '#adb5bd' }, MOT.rot); sv('rect', { x: -3, y: -44, width: 6, height: 20, fill: '#495057' }, MOT.rot); sv('circle', { r: 6, fill: '#495057' }, MOT.rot); }
   else if (L === 'pump') { sv('circle', { r: 34, fill: '#d0ebff', stroke: '#1c7ed6', 'stroke-width': 3 }, g); for (i = 0; i < 6; i++) sv('path', { d: 'M0 0 Q 14 -8 26 -2', stroke: '#1c7ed6', 'stroke-width': 4, fill: 'none', transform: 'rotate(' + i * 60 + ')' }, MOT.rot); }
+  else if (L === 'hoist') {
+    sv('circle', { r: 26, fill: '#adb5bd', stroke: '#495057', 'stroke-width': 3 }, MOT.rot); sv('rect', { x: -3, y: -26, width: 6, height: 14, fill: '#495057' }, MOT.rot);
+    MOT.rope = sv('line', { x1: 26, y1: 0, x2: 26, y2: 28, stroke: '#495057', 'stroke-width': 2 }, g);
+    MOT.cab = sv('rect', { x: 12, y: 28, width: 28, height: 20, fill: '#4dabf7', stroke: '#1864ab' }, g);
+  }
   else if (L === 'conveyor') {
     sv('rect', { x: -40, y: -18, width: 84, height: 36, rx: 18, fill: 'none', stroke: '#495057', 'stroke-width': 5 }, g);
     MOT.beltPath = sv('rect', { x: -40, y: -18, width: 84, height: 36, rx: 18, fill: 'none', stroke: '#fab005', 'stroke-width': 5, 'stroke-dasharray': '10 8' }, g);
@@ -2916,7 +3712,9 @@ function animMotor(dt) {
   var rev = APP.phaseRev ? -1 : 1, nn = s.n * rev;
   if (MOT.rot) MOT.rot.setAttribute('transform', L === 'conveyor' ? 'rotate(' + MOT.angle * rev + ' -22 0)' : 'rotate(' + MOT.angle * rev + ')');
   if (MOT.beltPath) { MOT.belt -= nn * dt * 0.02; MOT.beltPath.setAttribute('stroke-dashoffset', MOT.belt); }
-  MOT.txt.textContent = nf(s.n, 0) + ' rpm · ' + nf(s.T, 1) + ' Nm';
+  MOT.txt.textContent = nf(s.n, 0) + ' rpm · ' + nf(s.T, 1) + ' Nm' + (L === 'hoist' ? ' · cabina ' + nf(APP.drive.lift.pos, 2) + ' m' : '');
+  if (L === 'hoist' && MOT.cab) { var yc = 28 - 50 * APP.drive.lift.pos / LIFT.H; MOT.cab.setAttribute('y', yc); MOT.rope.setAttribute('y2', yc); }
+  if ($('cfgWeightOut')) $('cfgWeightOut').textContent = (APP.drive.cfg.weight || 0) + ' g';
   MOT.dir.textContent = Math.abs(nn) < 1 ? 'parado' : (nn > 0 ? 'giro horario ↻' : 'giro antihorario ↺') + (APP.phaseRev ? ' (fases cruzadas)' : '');
 }
 function drawTbox() {
@@ -2944,7 +3742,7 @@ function initMotorPanel() {
   $('cfgMains').oninput = function () { d.cfg.mains = +this.value; $('cfgMainsOut').textContent = this.value + ' V'; };
   $('cfgConn').onchange = function () { setConn(this.value); };
   $('tbox').onclick = function () { setConn(d.cfg.conn === 'Y' ? 'D' : 'Y'); };
-  sl.onchange = function () { d.cfg.load = sl.value; drawLoadShape(); };
+  sl.onchange = function () { d.cfg.load = sl.value; drawLoadShape(); if (sl.value === 'hoist') toast('Montacargas: añade la maqueta «Montacargas» y los finales de carrera en la mesa de trabajo.'); };
   $('cfgLoadPct').oninput = function () { d.cfg.loadPct = +this.value; $('cfgLoadPctOut').textContent = this.value + ' %'; };
   $('cfgTherm').onchange = function () { d.cfg.thermSpeed = +this.value; };
   $('cfgMotorConn').disabled = true;   // ahora lo decide el cableado U-V-W de la mesa
@@ -2975,6 +3773,7 @@ function syncMotorPanel() {
   $('cfgWind').value = d.cfg.wind; $('cfgWind').oninput && $('cfgWind').oninput.call($('cfgWind'));
   $('cfgFault').value = d.cfg.fault || '';
   $('cfgFanFail').checked = !!d.cfg.fanFail; $('cfgPhase').checked = !!d.cfg.phaseLoss; $('cfgHs').checked = !!d.cfg.hsSensor; $('cfgClone').checked = !!d.cfg.cloneSD;
+  $('cfgWeight').value = d.cfg.weight || 0; $('cfgWeightOut').textContent = (d.cfg.weight || 0) + ' g';
   $('plate').innerHTML = '3~ Mot. · 0,75 kW · 1395 min⁻¹ · 50 Hz · cos φ 0,79 · IP55<br>Δ 230 V 3,22 A &nbsp;|&nbsp; Y 400 V 1,86 A<br><span class="small">Variador: ' + esc(dr.txt) + ' · Intensidad nominal ' + nf(dr.Irated, 1) + ' A</span>';
   drawTbox(); drawLoadShape();
 }
@@ -2983,7 +3782,7 @@ function syncMotorPanel() {
 //  INTERFAZ (2): editor de cableado
 // ============================================================
 var WIRE = { pending: null, selWire: null, drag: null, termPos: {}, elems: {}, wireEls: [] };
-var SHORT_NAME = { motor: 'Motor 0,75 kW', pbNO: 'Pulsador NA', pbNC: 'Pulsador NC', sel2: 'Selector', sel3: 'Sel. I-0-II', estop: 'Seta', pot: 'Pot. 10k', lamp: 'Lámpara', meter: 'Medidor', psu: 'Fuente 24V', plc: 'PLC simulado', ptx: 'Transmisor P' };
+var SHORT_NAME = { motor: 'Motor 0,75 kW', pbNO: 'Pulsador NA', pbNC: 'Pulsador NC', sel2: 'Selector', sel3: 'Sel. I-0-II', estop: 'Seta', pot: 'Pot. 10k', lamp: 'Lámpara', meter: 'Medidor', psu: 'Fuente 24V', plc: 'PLC simulado', ptx: 'Transmisor P', s7: 'SIMATIC S7-1200 · CPU 1214C AC/DC/Rly', fc: 'Final carrera', wsens: 'Sensor peso', lift: 'Montacargas', hmi: 'HMI KTP700 Basic' };
 var WCOL = { '24': 'var(--w24)', '0': 'var(--w0)', '10': 'var(--w10)', analog: 'var(--wan)', ao: 'var(--wao)', float: 'var(--wfl)', short: '#ff00c8', pU: '#8b5a2b', pV: '#1f1f1f', pW: '#868e96', pPE: '#2f9e44' };
 
 // Geometría de cada tipo: tamaño y posición/dirección de bornas (relativas)
@@ -3003,6 +3802,17 @@ function geom(c) {
       top.forEach(function (t, k) { T[t] = { x: 22 + k * 38, y: 0, dx: 0, dy: -1 }; });
       bot.forEach(function (t, k) { T[t] = { x: 22 + k * 38 + (k >= 4 ? 30 : 0), y: 130, dx: 0, dy: 1 }; });
       return { w: 396, h: 130, T: T };
+    case 's7':
+      ['L+', 'M', '1M'].concat(S7_DI_T).forEach(function (t, k) { T[t] = { x: 20 + k * 36, y: 0, dx: 0, dy: -1 }; });
+      ['2M', 'AI0', 'AI1'].forEach(function (t, k) { T[t] = { x: 20 + k * 36, y: 176, dx: 0, dy: 1 }; });
+      ['1L'].concat(S7_DQ_T.slice(0, 5)).forEach(function (t, k) { T[t] = { x: 150 + k * 36, y: 176, dx: 0, dy: 1 }; });
+      ['2L'].concat(S7_DQ_T.slice(5)).forEach(function (t, k) { T[t] = { x: 380 + k * 36, y: 176, dx: 0, dy: 1 }; });
+      return { w: 630, h: 176, T: T };
+    case 'wsens':
+      T['+'] = { x: 18, y: 78, dx: 0, dy: 1 }; T['-'] = { x: 50, y: 78, dx: 0, dy: 1 }; T.OUT = { x: 82, y: 78, dx: 0, dy: 1 };
+      return { w: 100, h: 78, T: T };
+    case 'lift': return { w: 180, h: 430, T: T };
+    case 'hmi': return { w: 420, h: 282, T: T };
     case 'sel3':
       T.C = { x: 16, y: 78, dx: 0, dy: 1 }; T['1'] = { x: 50, y: 78, dx: 0, dy: 1 }; T['2'] = { x: 84, y: 78, dx: 0, dy: 1 };
       return { w: 100, h: 78, T: T };
@@ -3022,12 +3832,18 @@ V20_TERMS.forEach(function (x) { TERM_LABEL.v20[x.t] = x.lbl; });
 function nextId(type) {
   var pre = COMP_TYPES[type].prefix || 'X', n = 1;
   if (type === 'plc') return 'PLC';
+  if (type === 's7') return 'PLC_1';
+  if (type === 'hmi') return 'HMI_1';
+  if (type === 'lift') return 'MC1';
   if (type === 'motor' && !APP.circ.comps.some(function (c) { return c.id === 'M1'; })) return 'M1';
   while (APP.circ.comps.some(function (c) { return c.id === pre + n; })) n++;
   return pre + n;
 }
 function addComp(type) {
   if (type === 'plc' && APP.circ.comps.some(function (c) { return c.type === 'plc'; })) { toast('Solo hay un PLC en la mesa.'); return; }
+  var one = { s7: 'Solo hay un S7-1200 en la mesa.', lift: 'Solo hay un montacargas en la mesa.', hmi: 'Solo hay una HMI en la mesa.' };
+  if (one[type] && APP.circ.comps.some(function (c) { return c.type === type; })) { toast(one[type]); return; }
+  if (type === 'lift') { APP.drive.cfg.load = 'hoist'; APP.drive.lift.pos = LIFT.posStart; syncMotorPanel(); toast('Montacargas en la mesa: la carga del motor pasa a ser el montacargas. Añade los finales de carrera y elige en cada uno si está abajo o arriba.'); }
   if (type === 'motor' && APP.circ.comps.some(function (c) { return c.type === 'motor'; })) { toast('Solo hay un motor en la mesa (el variador mueve un motor).'); return; }
   var g = geom({ type: type });
   // buscar hueco libre en la mesa (a la derecha de la placa y debajo de ella)
@@ -3039,6 +3855,7 @@ function addComp(type) {
   })[0] || [60, 1110];
   var c = { id: nextId(type), type: type, x: free[0], y: free[1], state: type === 'pot' ? 0.5 : (type === 'sel3' ? 0 : false) };
   if (type === 'meter') c.mode = 'V';
+  if (type === 'fc') c.at = APP.circ.comps.some(function (o) { return o.type === 'fc' && o.at !== 'top'; }) ? 'top' : 'bottom';
   APP.circ.comps.push(c);
   renderWiring(); buildControls();
   // si el componente nuevo queda fuera de la vista, llevar la vista hacia él
@@ -3100,10 +3917,10 @@ function drawComp(c, gC, gT) {
     E.live.do2 = sv('text', { x: g.T['18'].x, y: yl + 18, fill: '#0b6b35', 'font-size': 10, 'font-weight': 700, 'text-anchor': 'middle' }, G);
   } else {
     var title = SHORT_NAME[c.type] || COMP_TYPES[c.type].name;
-    var bodyFill = c.type === 'plc' ? '#e7f5ff' : '#ffffff';
+    var bodyFill = c.type === 'plc' ? '#e7f5ff' : c.type === 's7' ? '#dde3e8' : c.type === 'hmi' ? '#2b2f33' : '#ffffff';
     sv('rect', { x: 0, y: 0, width: g.w, height: g.h, rx: 7, fill: bodyFill, stroke: '#8795a1' }, G);
     var tb = sv('rect', { x: 0, y: 0, width: g.w, height: 17, rx: 7, fill: '#d0d8df', class: 'ctitle' }, G);
-    var ty = c.type === 'plc' ? 34 : c.type === 'motor' ? g.h - 17 : 0;
+    var ty = c.type === 'plc' || c.type === 's7' ? 34 : c.type === 'motor' ? g.h - 17 : 0;
     tb.setAttribute('y', ty);
     var tt = sv('text', { x: 6, y: ty + 12.5, 'font-size': 11, 'font-weight': 700, class: 'ctitle', fill: '#24313c' }, G);
     tt.textContent = c.id + ' · ' + title;
@@ -3219,6 +4036,62 @@ function drawSymbol(c, body, g, E) {
       E.dir = sv('text', { x: 94, y: 141, 'font-size': 10, 'text-anchor': 'middle', fill: '#e9ecef' }, body);
       E.conn = sv('text', { x: 222, y: 30, 'font-size': 11, 'text-anchor': 'middle', 'font-weight': 700, fill: '#1c5d99' }, body);
       break;
+    case 's7':
+      sv('rect', { x: 4, y: 54, width: g.w - 8, height: 92, fill: '#c3ccd5', stroke: '#9aa5b1' }, body);
+      sv('text', { x: 14, y: 76, 'font-size': 15, 'font-weight': 700, fill: '#009999' }, body).textContent = 'SIEMENS';
+      sv('text', { x: 100, y: 76, 'font-size': 12, 'font-weight': 700, fill: '#24313c' }, body).textContent = 'SIMATIC S7-1200';
+      sv('text', { x: 14, y: 94, 'font-size': 11, fill: '#24313c' }, body).textContent = 'CPU 1214C AC/DC/Rly · 230 V AC (se supone conectada)';
+      sv('text', { x: 14, y: 110, 'font-size': 10, fill: '#495057' }, body).textContent = 'L+/M 24 V sensores · AI 0…10 V (2M) · relés 1L: Q0.0…0.4, 2L: Q0.5…1.1';
+      E.run = sv('text', { x: 470, y: 76, 'font-size': 12, 'font-weight': 700 }, body);
+      E.runLed = sv('rect', { x: 452, y: 66, width: 12, height: 12, rx: 2, fill: '#ccc' }, body);
+      E.sw = sv('g', { style: 'cursor:pointer' }, body);
+      sv('rect', { x: 452, y: 84, width: 164, height: 22, rx: 4, fill: '#fff', stroke: '#868e96' }, E.sw);
+      E.swTxt = sv('text', { x: 534, y: 99, 'font-size': 11, 'text-anchor': 'middle', 'font-weight': 700 }, E.sw);
+      sv('text', { x: 534, y: 126, 'font-size': 10, 'text-anchor': 'middle', fill: '#1c5d99' }, body).textContent = 'Doble clic: programar en KOP';
+      E.leds = {};
+      S7_DI_T.forEach(function (t) { E.leds[t] = sv('rect', { x: g.T[t].x - 5, y: 56, width: 10, height: 6, fill: '#ccc' }, body); });
+      S7_DQ_T.forEach(function (t) { E.leds[t] = sv('rect', { x: g.T[t].x - 5, y: 138, width: 10, height: 6, fill: '#ccc' }, body); });
+      E.ai = sv('text', { x: 20, y: 140, 'font-size': 10, fill: '#7a3e00', 'font-weight': 700 }, body);
+      break;
+    case 'fc':
+      sv('line', { x1: 18, y1: 62, x2: 18, y2: 52, stroke: '#333', 'stroke-width': 2 }, body);
+      sv('line', { x1: 82, y1: 62, x2: 82, y2: 52, stroke: '#333', 'stroke-width': 2 }, body);
+      E.cont = sv('line', { stroke: '#333', 'stroke-width': 3 }, body);
+      sv('line', { x1: cx, y1: 30, x2: cx, y2: 46, stroke: '#333', 'stroke-width': 1.5, 'stroke-dasharray': '3 2' }, body);
+      E.roll = sv('circle', { cx: cx, cy: 26, r: 6, fill: '#fff', stroke: '#333', 'stroke-width': 1.5 }, body);
+      E.lbl = sv('text', { x: cx, y: 72, 'font-size': 9.5, 'text-anchor': 'middle' }, body);
+      break;
+    case 'wsens':
+      sv('rect', { x: 20, y: 22, width: 60, height: 26, rx: 3, fill: '#f3f0ff', stroke: '#5f3dc4' }, body);
+      sv('text', { x: cx, y: 39, 'font-size': 10, 'text-anchor': 'middle', 'font-weight': 700, fill: '#5f3dc4' }, body).textContent = 'kg → 0-10V';
+      E.val = sv('text', { x: cx, y: 62, 'font-size': 9.5, 'text-anchor': 'middle', 'font-weight': 700, fill: '#1c5d99' }, body);
+      break;
+    case 'lift':
+      sv('rect', { x: 30, y: 30, width: 80, height: 370, fill: '#f1f3f5', stroke: '#868e96', 'stroke-width': 2 }, body);
+      sv('rect', { x: 20, y: 22, width: 100, height: 8, fill: '#495057' }, body);
+      sv('rect', { x: 20, y: 400, width: 100, height: 8, fill: '#495057' }, body);
+      var yOf = function (p) { return 400 - 50 - p / LIFT.H * 320; };
+      E.yOf = yOf;
+      sv('rect', { x: 112, y: yOf(LIFT.H) , width: 8, height: yOf(LIFT.H - LIFT.fcZone) - yOf(LIFT.H) + 50, fill: '#ffd8a8' }, body);
+      sv('rect', { x: 112, y: yOf(LIFT.fcZone), width: 8, height: yOf(0) - yOf(LIFT.fcZone) + 50, fill: '#ffd8a8' }, body);
+      sv('text', { x: 124, y: yOf(LIFT.H - LIFT.fcZone) + 54, 'font-size': 9.5, fill: '#d9480f' }, body).textContent = 'FC2';
+      sv('text', { x: 124, y: yOf(LIFT.fcZone) + 4, 'font-size': 9.5, fill: '#d9480f' }, body).textContent = 'FC1';
+      sv('text', { x: 124, y: 40, 'font-size': 9, fill: '#555' }, body).textContent = 'tope';
+      sv('text', { x: 124, y: 398, 'font-size': 9, fill: '#555' }, body).textContent = 'tope';
+      E.rope = sv('line', { x1: 70, y1: 30, x2: 70, y2: 60, stroke: '#495057', 'stroke-width': 2 }, body);
+      E.cab = sv('g', {}, body);
+      sv('rect', { x: 36, y: 0, width: 68, height: 50, rx: 3, fill: '#4dabf7', stroke: '#1864ab', 'stroke-width': 2 }, E.cab);
+      E.cabTxt = sv('text', { x: 70, y: 30, 'font-size': 10, 'text-anchor': 'middle', fill: '#fff', 'font-weight': 700 }, E.cab);
+      E.info = sv('text', { x: 6, y: 424, 'font-size': 10, fill: '#24313c', 'font-weight': 700 }, body);
+      E.dir = sv('text', { x: 6, y: 56, 'font-size': 18, fill: '#2b8a3e', 'font-weight': 700 }, body);
+      break;
+    case 'hmi':
+      sv('rect', { x: 0, y: 17, width: g.w, height: g.h - 17, rx: 7, fill: '#2b2f33' }, body);
+      sv('rect', { x: 10, y: 28, width: 400, height: 240, fill: '#e9ecef' }, body);
+      E.scr = sv('g', { transform: 'translate(10,28) scale(0.5)' }, body);
+      E.off = sv('text', { x: 210, y: 150, 'font-size': 12, 'text-anchor': 'middle', fill: '#c92a2a', 'font-weight': 700 }, body);
+      sv('text', { x: g.w - 8, y: g.h - 4, 'font-size': 8, 'text-anchor': 'end', fill: '#adb5bd' }, body).textContent = 'SIMATIC HMI';
+      break;
     case 'plc':
       sv('text', { x: 10, y: 72, 'font-size': 12, fill: '#1c5d99' }, body).textContent = 'CPU simulada · programa en la pestaña PLC';
       E.run = sv('text', { x: 330, y: 72, 'font-size': 12, 'font-weight': 700 }, body);
@@ -3239,10 +4112,19 @@ function attachBody(c, body, g) {
     if (c.type === 'estop') { c.state = !c.state; return; }
     if (c.type === 'sel3') { var p = svgPoint(ev), rx = (p.x - c.x) / SC(c); c.state = rx < g.w / 3 ? 1 : rx > 2 * g.w / 3 ? 2 : 0; return; }
     if (c.type === 'meter') { c.mode = c.mode === 'V' ? 'mA' : 'V'; return; }
+    if (c.type === 'fc') { if (liftActive()) { toast(c.id + ' lo acciona la cabina del montacargas (' + (c.at === 'top' ? 'arriba' : 'abajo') + '). Cámbialo en la tira de mandos.'); } else c.state = !c.state; return; }
+    if (c.type === 's7') {
+      var p7 = svgPoint(ev), lx = (p7.x - c.x) / SC(c), ly = (p7.y - c.y) / SC(c);
+      if (lx > 452 && lx < 616 && ly > 84 && ly < 106) { s7SetRun(!APP.s7.run); return; }
+      startDrag(ev, c); return;
+    }
+    if (c.type === 'hmi') { var ph = svgPoint(ev); hmiPress(((ph.x - c.x) / SC(c) - 10) * 2, ((ph.y - c.y) / SC(c) - 28) * 2); body.setPointerCapture(ev.pointerId); return; }
+    if (c.type === 'lift' || c.type === 'wsens') { startDrag(ev, c); return; }
     if (c.type === 'motor') { var pm = svgPoint(ev); var ms = SC(c); if ((pm.y - c.y) / ms > 55 && (pm.y - c.y) / ms < 96 && (pm.x - c.x) / ms < 212) setConn(APP.drive.cfg.conn === 'Y' ? 'D' : 'Y'); else startDrag(ev, c); return; }
     if (c.type === 'pot') { body.setPointerCapture(ev.pointerId); WIRE.potDrag = c; setPotFromEvent(c, ev, g); }
   });
-  var rel = function () { if (pressT.indexOf(c.type) >= 0) c.state = false; WIRE.potDrag = null; };
+  var rel = function () { if (pressT.indexOf(c.type) >= 0) c.state = false; if (c.type === 'hmi') hmiRelease(); WIRE.potDrag = null; };
+  if (c.type === 's7') body.addEventListener('dblclick', function (ev) { ev.stopPropagation(); switchMain('s7'); });
   body.addEventListener('pointerup', rel); body.addEventListener('pointercancel', rel);
   body.addEventListener('pointermove', function (ev) { if (WIRE.potDrag === c) setPotFromEvent(c, ev, g); });
   if (c.type === 'pot') body.addEventListener('wheel', function (ev) { ev.preventDefault(); ev.stopPropagation(); c.state = Math.max(0, Math.min(1, c.state - Math.sign(ev.deltaY) * 0.02)); }, { passive: false });
@@ -3284,7 +4166,7 @@ function initWiring() {
     if (!WIRE.drag) { pzMove(ev); return; }
     var p = svgPoint(ev), c = WIRE.drag.c, g = geom(c), sd = SC(c);
     c.x = Math.round(Math.max(0, Math.min(WORLD.w - g.w * sd, p.x - WIRE.drag.ox)));
-    c.y = Math.round(Math.max(c.type === 'plc' ? 20 : 0, Math.min(WORLD.h - g.h * sd - 10, p.y - WIRE.drag.oy)));
+    c.y = Math.round(Math.max(c.type === 'plc' || c.type === 's7' ? 20 : 0, Math.min(WORLD.h - g.h * sd - 10, p.y - WIRE.drag.oy)));
     renderWiring();
   });
   var end = function (ev) {
@@ -3392,6 +4274,39 @@ function updateWiringLive() {
         var px = sol.ptx && sol.ptx[c.id];
         E.val.textContent = nf(s.press, 1) + ' bar · ' + (px && px.on ? (px.sat ? 'sin lazo (AI en V)' : nf(px.i, 1) + ' mA') : 'sin alimentar');
         break;
+      case 's7':
+        var S = APP.s7, sIn = sol.s7In || [];
+        E.run.textContent = S.run ? 'RUN' : 'STOP'; E.run.setAttribute('fill', S.run ? '#2b8a3e' : '#e67700');
+        E.runLed.setAttribute('fill', S.run ? '#40c057' : '#fab005');
+        E.swTxt.textContent = S.run ? 'Pasar a STOP' : 'Pasar a RUN';
+        S7_DI_T.forEach(function (t, i) { E.leds[t].setAttribute('fill', sIn[i] ? '#40c057' : '#ccc'); });
+        S7_DQ_T.forEach(function (t, i) { E.leds[t].setAttribute('fill', APP.s7out[i] ? '#40c057' : '#ccc'); });
+        E.ai.textContent = 'AI0 ' + nf(sol.s7AI[0], 2) + ' V · AI1 ' + nf(sol.s7AI[1], 2) + ' V';
+        break;
+      case 'fc':
+        var fcOn = fcClosed(c, { lift: liftExt() });
+        E.cont.setAttribute('x1', 18); E.cont.setAttribute('y1', 52); E.cont.setAttribute('x2', 82); E.cont.setAttribute('y2', fcOn ? 52 : 40);
+        E.roll.setAttribute('cy', fcOn ? 32 : 26); E.roll.setAttribute('fill', fcOn ? '#ffd43b' : '#fff');
+        E.lbl.textContent = (c.at === 'top' ? 'arriba' : 'abajo') + ' · ' + (fcOn ? 'ACCIONADO' : 'libre');
+        break;
+      case 'wsens':
+        var wi = sol.ws && sol.ws[c.id];
+        E.val.textContent = nf(APP.drive.cfg.weight || 0, 0) + ' g · ' + (wi && wi.on ? nf(wi.v, 2) + ' V' : 'sin 24 V');
+        break;
+      case 'lift':
+        var Lf = APP.drive.lift, yc = E.yOf(Lf.pos);
+        E.cab.setAttribute('transform', 'translate(0,' + yc + ')');
+        E.rope.setAttribute('y2', yc);
+        E.cabTxt.textContent = nf((APP.drive.cfg.weight || 0) / 1000, 1) + ' kg';
+        var lv = Lf.v || 0;
+        E.dir.textContent = !liftActive() ? '' : lv > 0.02 ? '▲' : lv < -0.02 ? '▼' : '';
+        E.dir.setAttribute('fill', lv > 0 ? '#2b8a3e' : '#c92a2a');
+        E.info.textContent = liftActive() ? 'h = ' + nf(Lf.pos, 2) + ' m · ' + nf(Math.abs(lv), 2) + ' m/s' + (Lf.crash ? ' · ¡CHOQUE!' : '') : 'Carga ≠ montacargas';
+        break;
+      case 'hmi':
+        hmiRender(E.scr, APP.s7.hmi || [], false);
+        E.off.textContent = APP.circ.comps.some(function (o) { return o.type === 's7'; }) ? '' : 'Sin conexión con el PLC (añade el S7-1200)';
+        break;
       case 'plc':
         var P = APP.plc;
         E.run.textContent = P.run ? 'RUN' : 'STOP'; E.run.setAttribute('fill', P.run ? '#2b8a3e' : '#c92a2a');
@@ -3413,7 +4328,8 @@ function buildControls() {
   var box = $('controlsStrip');
   box.innerHTML = '';
   APP.circ.comps.forEach(function (c) {
-    if (['pbNO', 'pbNC', 'sel2', 'sel3', 'estop', 'pot', 'ptx'].indexOf(c.type) < 0) return;
+    if (['pbNO', 'pbNC', 'sel2', 'sel3', 'estop', 'pot', 'ptx', 'fc', 'lift', 'wsens'].indexOf(c.type) < 0) return;
+    if (c.type === 'wsens' && APP.circ.comps.some(function (o) { return o.type === 'lift'; })) return;
     var d = h('div', { cls: 'ctl' });
     d.appendChild(h('b', null, esc(c.id)));
     if (c.type === 'pbNO' || c.type === 'pbNC') {
@@ -3436,6 +4352,20 @@ function buildControls() {
       var oq = h('output');
       rq.oninput = function () { APP.drive.cfg.demand = rq.value / 100; };
       c._el = rq; c._out = oq; d.appendChild(rq); d.appendChild(oq);
+    } else if (c.type === 'fc') {
+      var fs = h('select', null, '<option value="bottom">abajo</option><option value="top">arriba</option>');
+      fs.value = c.at === 'top' ? 'top' : 'bottom';
+      fs.onchange = function () { c.at = fs.value; };
+      var fb = h('button', { cls: 'mini tg' }, 'a mano');
+      fb.title = 'Sin montacargas en la mesa el final de carrera se acciona a mano';
+      fb.onclick = function () { if (liftActive()) toast('Lo acciona la cabina: quita el montacargas o cambia la carga para accionarlo a mano.'); else c.state = !c.state; };
+      c._el = fb; d.appendChild(fs); d.appendChild(fb);
+    } else if (c.type === 'lift' || c.type === 'wsens') {
+      d.appendChild(h('span', { cls: 'small' }, 'peso en cabina'));
+      var rw = h('input', { type: 'range', min: 0, max: 8000, step: 100 });
+      var ow = h('output');
+      rw.oninput = function () { APP.drive.cfg.weight = +rw.value; };
+      c._el = rw; c._out = ow; d.appendChild(rw); d.appendChild(ow);
     } else if (c.type === 'pot') {
       var r = h('input', { type: 'range', min: 0, max: 100, step: 1 });
       var o = h('output');
@@ -3453,9 +4383,15 @@ function updateControls() {
     if (c.type === 'estop') { e.textContent = c.state ? 'Enclavada' : 'Libre'; e.classList.toggle('on', !c.state); }
     if (c.type === 'sel3' && document.activeElement !== e) e.value = String(c.state || 0);
     if (c.type === 'pot') { if (document.activeElement !== e) e.value = Math.round(c.state * 100); c._out.textContent = Math.round(c.state * 100) + ' %'; }
+    if (c.type === 'fc') { var on2 = fcClosed(c, { lift: liftExt() }); e.textContent = liftActive() ? 'cabina' : (c.state ? 'accionado' : 'a mano'); e.classList.toggle('on', on2); }
+    if (c.type === 'lift' || c.type === 'wsens') { var wv = APP.drive.cfg.weight || 0; if (document.activeElement !== e) e.value = wv; c._out.textContent = nf(wv, 0) + ' g'; }
     if (c.type === 'ptx') { var dm = APP.drive.cfg.demand; if (document.activeElement !== e) e.value = Math.round(dm * 100); c._out.textContent = Math.round(dm * 100) + ' % · ' + nf(APP.drive.st.press, 2) + ' bar'; }
   });
 }
+
+// Montacargas activo: hay cabina en la mesa y la carga del motor es el montacargas
+function liftActive() { return APP.drive.cfg.load === 'hoist' && APP.circ.comps.some(function (c) { return c.type === 'lift'; }); }
+function liftExt() { return { on: liftActive(), pos: APP.drive.lift.pos, H: LIFT.H, zone: LIFT.fcZone }; }
 
 // ============================================================
 //  INTERFAZ (3): tabla de parámetros, PLC, registro, gráficas
@@ -3861,15 +4797,22 @@ function showExample() {
 function loadExample(e, withParams) {
   var d = APP.drive;
   if (d.st.pulses) { d.st.pulses = false; d.st.offMode = null; d.msg('Ejemplo cargado con el motor en marcha: impulsos bloqueados (el motor gira libre).', 'warn'); }
-  APP.circ = renamePotTerms(migrateCirc({ comps: [V20C()].concat(JSON.parse(JSON.stringify(e.comps))), wires: JSON.parse(JSON.stringify(e.wires)) }));
+  if (e.abs) APP.circ = { comps: [V20C()].concat(JSON.parse(JSON.stringify(e.comps)), [MOTORC()]), wires: JSON.parse(JSON.stringify(e.wires)).concat(motorWires('M1')) };
+  else APP.circ = renamePotTerms(migrateCirc({ comps: [V20C()].concat(JSON.parse(JSON.stringify(e.comps))), wires: JSON.parse(JSON.stringify(e.wires)) }));
   WIRE.selWire = null; WIRE.pending = null;
-  var PERT = { ambient: 25, demand: 0.5, wind: 0, fault: '', fanFail: false, phaseLoss: false, hsSensor: false, cloneSD: false };
+  var PERT = { ambient: 25, demand: 0.5, wind: 0, fault: '', fanFail: false, phaseLoss: false, hsSensor: false, cloneSD: false, weight: 2000 };
   for (var k0 in PERT) d.cfg[k0] = PERT[k0];
   if (e.cfg) { for (var k in e.cfg) d.cfg[k] = e.cfg[k]; }
   syncMotorPanel();
   if (e.comps.some(function (c) { return c.type === 'plc'; })) {
     APP.plc.src = e.plc || DEFAULT_PLC; $('plcSrc').value = APP.plc.src; compilePLC(false); APP.plc.run = !!e.plcRun; APP.plc.reset(); syncPLCbtn();
   }
+  if (e.s7) {
+    var pr = e.s7();
+    if (!withParams) pr = { tags: pr.tags, nets: [S7_NET('')] };
+    s7LoadState({ prog: pr, run: withParams && !!e.s7Run, hmi: e.hmi ? e.hmi() : [], download: withParams });
+  }
+  if (e.comps.some(function (c) { return c.type === 'lift'; })) { d.lift.pos = LIFT.posStart; d.lift.crash = ''; }
   if (withParams) {
     d.resetParams(); d.show5060 = false;
     if (e.macro) d.applyMacro('Cn', e.macro);
@@ -3887,10 +4830,12 @@ function loadExample(e, withParams) {
 function snapshot() {
   var d = APP.drive;
   return {
-    app: 'simulador-v20', version: 6, fecha: new Date().toISOString(),
+    app: 'simulador-v20', version: 7, fecha: new Date().toISOString(),
     params: d.p, cfg: d.cfg, mode: d.st.mode, mop: d.st.mop,
-    circ: { comps: APP.circ.comps.map(function (c) { var o = { id: c.id, type: c.type, x: c.x, y: c.y, state: c.state }; if (c.mode) o.mode = c.mode; if (c.s) o.s = c.s; return o; }), wires: APP.circ.wires },
-    plc: { src: $('plcSrc').value, run: APP.plc.run }
+    circ: { comps: APP.circ.comps.map(function (c) { var o = { id: c.id, type: c.type, x: c.x, y: c.y, state: c.state }; if (c.mode) o.mode = c.mode; if (c.s) o.s = c.s; if (c.at) o.at = c.at; return o; }), wires: APP.circ.wires },
+    plc: { src: $('plcSrc').value, run: APP.plc.run },
+    s7: { prog: APP.s7.prog, loaded: APP.s7.loadedProg || null, run: APP.s7.run, hmi: APP.s7.hmi || [] },
+    lift: { pos: d.lift.pos }
   };
 }
 function saveJSON() {
@@ -3921,6 +4866,8 @@ function loadJSON(obj) {
     if (!(obj.version >= 5)) renamePotTerms(APP.circ);   // archivos de la v1: se recolocan en la mesa y se añade el motor
     APP.circ.comps.forEach(function (c) { if (c.type === 'v20') { c.x = 0; c.y = 0; } });
   }
+  if (obj.s7) s7LoadState(obj.s7);
+  if (obj.lift && obj.lift.pos !== undefined) d.lift.pos = Math.max(0, Math.min(LIFT.H, +obj.lift.pos || 0));
   if (obj.plc) { $('plcSrc').value = obj.plc.src || ''; compilePLC(false); APP.plc.run = !!obj.plc.run && !!APP.plc.prog; APP.plc.reset(); syncPLCbtn(); }
   d.powerOn(false);
   if (obj.mop !== undefined) d.st.mop = +obj.mop || 0;
@@ -3949,15 +4896,20 @@ var LOOP = { last: 0, acc: 0, sampleAcc: 0, slow: 0 };
 function simStep(dt) {
   var d = APP.drive, s = d.st;
   var aiCur = [0, 1].map(function (k) { var t = d.gn('P0756', k); return t === 2 || t === 3; });
-  var ext = { do1: s.do1, do2: s.do2, aoI: s.aoI, q: APP.plcOut.Q, aq: APP.plcOut.AQ0, plcRun: APP.plc.run, aiCur: aiCur, ptxI: 4 + 16 * Math.max(0, Math.min(1.03, s.press / 10)) };
+  var ext = { do1: s.do1, do2: s.do2, aoI: s.aoI, q: APP.plcOut.Q, aq: APP.plcOut.AQ0, plcRun: APP.plc.run, aiCur: aiCur, ptxI: 4 + 16 * Math.max(0, Math.min(1.03, s.press / 10)),
+    s7q: APP.s7out, weight: d.cfg.weight || 0, lift: liftExt() };
   var sol = solveCircuit(APP.circ, ext);
   APP.sol = sol;
   d.cfg.motorConnected = !!(sol.motor && sol.motor.connected);
   APP.phaseRev = !!(sol.motor && sol.motor.rev);
+  d.cfg.liftRev = APP.phaseRev;
   d.step(dt, { di: sol.di, ai: sol.ai });
   var hasPLC = APP.circ.comps.some(function (c) { return c.type === 'plc'; });
   APP.plc.cycle({ I: hasPLC ? sol.plcIn : [], AI0: sol.plcAI }, dt);
   APP.plcOut = hasPLC ? APP.plc.outputs() : { Q: [false, false, false, false], AQ0: 0 };
+  var hasS7 = APP.circ.comps.some(function (c) { return c.type === 's7'; });
+  APP.s7.cycle({ di: hasS7 ? sol.s7In : [], ai: hasS7 ? sol.s7AI : [0, 0] }, dt);
+  APP.s7out = hasS7 ? APP.s7.outputs() : S7_DQ.map(function () { return false; });
   APP.bop.tick(dt);
   LOOP.sampleAcc += dt;
   if (LOOP.sampleAcc >= 0.05) { LOOP.sampleAcc = 0; if (!$('chPause').checked) chartSample(); }
@@ -3990,6 +4942,7 @@ function frame(ts) {
     drawStatus();
     if ($('tab-params').classList.contains('on')) refreshParamTable(false);
     if ($('tab-plc').classList.contains('on')) drawPLCio();
+    if ($('view-s7').classList.contains('on')) s7Live();
     if ($('tab-log').classList.contains('on')) drawLog(false);
   }
   requestAnimationFrame(frame);
@@ -3999,10 +4952,11 @@ function init() {
   APP.drive = new Drive();
   APP.bop = new Bop(APP.drive);
   APP.plc = new PLC();
+  APP.s7 = new S7(); APP.s7.hmi = []; APP.s7out = S7_DQ.map(function () { return false; });
   APP.circ = { comps: [V20C(), MOTORC()], wires: motorWires('M1') };
   buildMesa(); initPanZoom();
   buildLCD(); initBopKeys(); buildMotor(); initMotorPanel(); initWiring(); renderWiring(); buildControls();
-  initParamTable(); initPLC(); syncPLCbtn(); initExamples(); initPracticas(); initHelp();
+  initParamTable(); initPLC(); syncPLCbtn(); initExamples(); initPracticas(); initHelp(); initS7();
   $('helpBox').innerHTML = HELP_HTML;
   document.querySelectorAll('#tabs button').forEach(function (b) { b.onclick = function () { switchTab(b.getAttribute('data-tab')); }; });
   document.querySelectorAll('#mainTabs button').forEach(function (b) { b.onclick = function () { switchMain(b.getAttribute('data-main')); }; });
@@ -5161,6 +6115,573 @@ function bopHelpKey() {
   return d.st.faults.length ? 'F' + d.st.faults[0] : b.pnum;
 }
 function updateBopHelpBtn() { var k = bopHelpKey(), el = $('bopHelp'); if (!el) return; var t = k ? '? Ayuda ' + k : '?'; if (el.textContent !== t) el.textContent = t; }
+
+// ============================================================
+//  INTERFAZ (8): S7-1200 al estilo TIA Portal
+//   árbol del proyecto · Main [OB1] en KOP · Variables PLC · HMI
+// ============================================================
+var S7UI = { view: 'ob1', net: 0, r: 0, c: 0, mon: true, msgs: [], hmiSel: -1 };
+var KCW = 130, KRAIL = 16;
+var KPAL = [
+  ['Lógica con bits', ['NO', 'NC', 'P', 'N', 'NOT', 'COIL', 'NCOIL', 'S', 'R', 'W']],
+  ['Temporizadores', ['TON', 'TOF', 'TP']],
+  ['Contadores', ['CTU', 'CTD']],
+  ['Comparación', ['CMP']],
+  ['Transferencia', ['MOVE']],
+  ['Matemáticas', ['ADD', 'SUB', 'MUL', 'DIV']],
+  ['Conversión', ['NORM_X', 'SCALE_X']],
+  ['Biestables', ['SR', 'RS']]
+];
+
+function initS7() {
+  var pal = $('s7Pal'), html = '';
+  KPAL.forEach(function (g) {
+    html += '<div class="kpal-g"><div class="kpal-t">' + esc(g[0]) + '</div><div class="kpal-b">';
+    g[1].forEach(function (t) { html += '<button class="mini kp" data-kop="' + t + '" title="' + esc(KOP[t].txt) + '">' + esc(t === 'W' ? '── hilo' : t === 'CMP' ? 'CMP ==' : KOP[t].kind === 'box' ? t : KOP[t].sym) + '</button>'; });
+    html += '</div></div>';
+  });
+  pal.innerHTML = html;
+  pal.querySelectorAll('[data-kop]').forEach(function (b) { b.onclick = function () { kopPlace(b.getAttribute('data-kop')); }; });
+  $('s7Del').onclick = function () { kopDelete(); };
+  $('s7VlL').onclick = function () { kopToggleVl(S7UI.c); };
+  $('s7VlR').onclick = function () { kopToggleVl(S7UI.c + 1); };
+  $('s7Compile').onclick = function () { var r = APP.s7.compile(APP.s7.prog); s7Msgs(r.errs, r.errs.length ? '' : 'Compilación finalizada: 0 errores. Ahora «Cargar en dispositivo».'); s7Render(); };
+  $('s7Download').onclick = s7Download;
+  $('s7Run').onclick = function () { s7SetRun(true); };
+  $('s7Stop').onclick = function () { s7SetRun(false); };
+  $('s7Mon').onclick = function () { S7UI.mon = !S7UI.mon; s7Render(); };
+  $('s7NewNet').onclick = function () { APP.s7.prog.nets.push(S7_NET('')); S7UI.net = APP.s7.prog.nets.length - 1; S7UI.r = 0; S7UI.c = 0; s7Render(); };
+  $('s7Example').onclick = function () {
+    if (!confirmInline('s7Example', '¿Seguro? Pulsa otra vez')) return;
+    s7LoadState({ prog: S7_PROG_MONTACARGAS(), hmi: HMI_MONTACARGAS(), run: false });
+    s7Msgs([], 'Cargado en el editor el programa de ejemplo del montacargas (variables, OB1 y pantalla HMI). Para probarlo: «Cargar en dispositivo» y RUN.');
+  };
+  $('s7Clear').onclick = function () {
+    if (!confirmInline('s7Clear', '¿Borrar programa? Pulsa otra vez')) return;
+    APP.s7.prog = S7_EMPTY(); S7UI.net = 0; S7UI.r = 0; S7UI.c = 0; s7Render();
+  };
+  document.querySelectorAll('#s7Tree [data-s7v]').forEach(function (a) { a.onclick = function (e) { e.preventDefault(); S7UI.view = a.getAttribute('data-s7v'); s7Render(); }; });
+  $('s7AddTag').onclick = function () { var t = APP.s7.prog.tags; t.push({ name: s7FreeName(), type: 'Bool', addr: s7FreeAddr(), comment: '' }); s7Render(); };
+  $('hmiAdd').onclick = function () { APP.s7.hmi.push({ t: 'btn', x: 40, y: 40, w: 180, h: 70, txt: 'Botón', tag: '', col: '#1c7ed6' }); S7UI.hmiSel = APP.s7.hmi.length - 1; s7Render(); };
+  $('hmiExample').onclick = function () { APP.s7.hmi = HMI_MONTACARGAS(); s7Render(); };
+  $('cfgWeight').oninput = function () { APP.drive.cfg.weight = +this.value; };
+  var hp = $('hmiPrev');
+  hp.addEventListener('pointerdown', function (ev) { var p = hmiSvgPt(hp, ev); hmiPress(p.x, p.y); hp.setPointerCapture(ev.pointerId); });
+  hp.addEventListener('pointerup', hmiRelease); hp.addEventListener('pointercancel', hmiRelease);
+  document.addEventListener('keydown', function (e) {
+    if (!$('view-s7').classList.contains('on') || S7UI.view !== 'ob1') return;
+    var tg = e.target && e.target.tagName;
+    if (tg === 'INPUT' || tg === 'TEXTAREA' || tg === 'SELECT') return;
+    var net = APP.s7.prog.nets[S7UI.net]; if (!net) return;
+    var k = e.key, done = true;
+    if (k === 'Delete' || k === 'Backspace') kopDelete();
+    else if (k === 'ArrowRight') S7UI.c = Math.min(net.cols - 1, S7UI.c + 1);
+    else if (k === 'ArrowLeft') S7UI.c = Math.max(0, S7UI.c - 1);
+    else if (k === 'ArrowDown') { if (S7UI.r < net.rows - 1) S7UI.r++; else if (S7UI.net < APP.s7.prog.nets.length - 1) { S7UI.net++; S7UI.r = 0; } }
+    else if (k === 'ArrowUp') { if (S7UI.r > 0) S7UI.r--; else if (S7UI.net > 0) { S7UI.net--; S7UI.r = APP.s7.prog.nets[S7UI.net].rows - 1; } }
+    else if (e.shiftKey && k === 'F2') kopPlace('NO');
+    else if (e.shiftKey && k === 'F3') kopPlace('NC');
+    else if (e.shiftKey && k === 'F7') kopPlace('COIL');
+    else done = false;
+    if (done) { e.preventDefault(); s7Render(); }
+  });
+  s7Render();
+}
+
+// ------------------ estado / carga ------------------
+function s7LoadState(o) {
+  var S = APP.s7;
+  S.run = false; S.loaded = null; S.loadedJSON = ''; S.loadedProg = null; S.resetData();
+  S.hmi = o.hmi || [];
+  if (o.loaded) { S.prog = JSON.parse(JSON.stringify(o.loaded)); S.download(); }
+  S.prog = o.prog ? JSON.parse(JSON.stringify(o.prog)) : S7_EMPTY();
+  if (!S.prog.nets || !S.prog.nets.length) S.prog.nets = [S7_NET('')];
+  if (!S.prog.tags) S.prog.tags = [];
+  if (o.download) S.download();
+  if (o.run && S.loaded) S.setRun(true);
+  S7UI.net = 0; S7UI.r = 0; S7UI.c = 0; S7UI.hmiSel = -1;
+  s7Render();
+}
+function s7Download() {
+  var S = APP.s7, wasRun = S.run;
+  var errs = S.download();
+  if (errs.length) { s7Msgs(errs, ''); toast('No se ha cargado: el programa tiene ' + errs.length + ' error(es).'); s7Render(); return; }
+  if (wasRun) S.setRun(true);
+  var hasCpu = APP.circ.comps.some(function (c) { return c.type === 's7'; });
+  s7Msgs([], 'Carga finalizada (OB1 con ' + S.prog.nets.length + ' segmento(s), ' + S.prog.tags.length + ' variable(s)). ' + (wasRun ? 'La CPU ha pasado por STOP y vuelve a RUN.' : 'La CPU está en STOP: pulsa RUN.') + (hasCpu ? '' : ' Ojo: no hay ningún S7-1200 en la mesa de trabajo (botón «S7-1200»).'));
+  s7Render();
+}
+function s7SetRun(on) {
+  var m = APP.s7.setRun(on);
+  if (m) { toast(m); s7Msgs([m], ''); }
+  else if (on && APP.s7.modified()) toast('RUN con el programa que hay en la CPU: los cambios del editor no están cargados.');
+  s7Render();
+}
+function s7Msgs(errs, ok) {
+  S7UI.msgs = errs.map(function (e) { return { e: true, t: e }; });
+  if (ok) S7UI.msgs.push({ e: false, t: ok });
+}
+function s7FreeName() { var n = 1; while (APP.s7.findTag('Tag_' + n)) n++; return 'Tag_' + n; }
+function s7FreeAddr() {
+  for (var b = 0; b < 100; b++) for (var i = 0; i < 8; i++) {
+    var a = '%M' + b + '.' + i, used = APP.s7.prog.tags.some(function (t) { var x = s7ParseAddr(t.addr); return x && x.area === 'M' && b >= x.byte && b < x.byte + Math.max(1, x.size) && (x.size || x.bit === i); });
+    if (!used) return a;
+  }
+  return '%M100.0';
+}
+
+// ------------------ dibujo general ------------------
+function s7Render() {
+  if (!$('view-s7')) return;
+  var S = APP.s7;
+  document.querySelectorAll('#s7Tree [data-s7v]').forEach(function (a) { a.classList.toggle('on', a.getAttribute('data-s7v') === S7UI.view); });
+  ['ob1', 'tags', 'hmi'].forEach(function (v) { $('s7v-' + v).hidden = S7UI.view !== v; });
+  $('s7Side').hidden = S7UI.view !== 'ob1';
+  s7Status();
+  if (S7UI.view === 'ob1') s7RenderOB1();
+  if (S7UI.view === 'tags') s7RenderTags();
+  if (S7UI.view === 'hmi') s7RenderHMI();
+  $('s7Msg').innerHTML = S7UI.msgs.length ? S7UI.msgs.map(function (m) { return '<div class="' + (m.e ? 'e' : 'ok') + '">' + (m.e ? '✖ ' : '✔ ') + esc(m.t) + '</div>'; }).join('') : '<div class="small">Compila para comprobar el programa. «Cargar en dispositivo» lo pasa a la CPU.</div>';
+}
+function s7Status() {
+  var S = APP.s7, mod = S.modified();
+  $('s7Led').className = 'pill' + (S.run ? ' run' : '');
+  $('s7Led').textContent = S.run ? 'RUN' : 'STOP';
+  $('s7Mon').classList.toggle('on', S7UI.mon);
+  $('s7Diff').hidden = !(S.loaded && mod);
+  $('s7Diff2').hidden = !!S.loaded;
+}
+function s7MonOn() { return S7UI.mon && APP.s7.run && APP.s7.loaded && !APP.s7.modified(); }
+// refresco periódico desde el bucle principal
+function s7Live() {
+  s7Status();
+  if (S7UI.view === 'ob1' && s7MonOn()) APP.s7.prog.nets.forEach(function (n, i) { var g = $('ksvg' + i); if (g) kopDrawNet(g, n, i); });
+  if (S7UI.view === 'tags') s7TagValues();
+  if (S7UI.view === 'hmi') hmiRender($('hmiPrevG'), APP.s7.hmi, true);
+}
+
+// ------------------ OB1 en KOP ------------------
+function s7RenderOB1() {
+  var box = $('s7Nets'), prog = APP.s7.prog;
+  box.innerHTML = '';
+  prog.nets.forEach(function (net, ni) {
+    var d = h('div', { cls: 'knet' + (ni === S7UI.net ? ' sel' : '') });
+    var hd = h('div', { cls: 'knet-h' });
+    hd.appendChild(h('b', null, 'Segmento ' + (ni + 1) + ':'));
+    var ti = h('input', { cls: 'knet-tit', placeholder: 'Título del segmento', value: net.title || '' });
+    ti.oninput = function () { net.title = ti.value; };
+    hd.appendChild(ti);
+    var tools = h('span', { cls: 'knet-tools' });
+    [['+ fila', function () { net.rows = Math.min(12, net.rows + 1); }], ['− fila', function () { kopDelRow(net); }], ['+ col.', function () { net.cols = Math.min(12, net.cols + 1); }], ['− col.', function () { kopDelCol(net); }],
+      ['↑', function () { if (ni > 0) { prog.nets.splice(ni - 1, 0, prog.nets.splice(ni, 1)[0]); S7UI.net = ni - 1; } }],
+      ['↓', function () { if (ni < prog.nets.length - 1) { prog.nets.splice(ni + 1, 0, prog.nets.splice(ni, 1)[0]); S7UI.net = ni + 1; } }],
+      ['🗑', function () { if (prog.nets.length > 1) { prog.nets.splice(ni, 1); S7UI.net = Math.max(0, Math.min(S7UI.net, prog.nets.length - 1)); S7UI.r = 0; } else { prog.nets[0] = S7_NET(''); } }]
+    ].forEach(function (b) { var bt = h('button', { cls: 'mini' }, b[0]); bt.onclick = function () { S7UI.net = ni; b[1](); s7Render(); }; tools.appendChild(bt); });
+    hd.appendChild(tools);
+    d.appendChild(hd);
+    var cm = h('input', { cls: 'knet-cm', placeholder: 'Comentario', value: net.comment || '' });
+    cm.oninput = function () { net.comment = cm.value; };
+    d.appendChild(cm);
+    var svg = sv('svg', { class: 'ksvg', id: 'ksvg' + ni });
+    d.appendChild(svg);
+    box.appendChild(d);
+    kopDrawNet(svg, net, ni);
+  });
+  kopProps();
+}
+function kopRowH(net, r) {
+  var hmax = 64;
+  for (var c = 0; c < net.cols; c++) { var e = net.cells[r + ',' + c]; if (e) hmax = Math.max(hmax, kopCellH(e)); }
+  return hmax;
+}
+function kopCellH(e) {
+  var d = KOP[e.t]; if (!d) return 64;
+  if (e.t === 'CMP') return 92;
+  if (d.kind === 'box') return 50 + 15 * (d.par.length + 1) + 8;
+  return 64;
+}
+function kopShort(s, n) { s = String(s); return s.length > n ? s.slice(0, n - 1) + '…' : s; }
+// texto que se muestra de un operando: nombre y dirección
+function kopOpInfo(str) {
+  var s = String(str || '').trim();
+  if (!s) return { name: '<??.?>', addr: '', bad: true };
+  try {
+    var o = APP.s7.operand(s, { prog: APP.s7.prog, insts: s7Insts(APP.s7.prog) });
+    return { name: o.tag ? '"' + o.tag + '"' : o.txt, addr: o.addr && o.tag ? s7AddrTxt(o.addr) : '', o: o };
+  } catch (e) { return { name: s, addr: '??', bad: true, err: e.message }; }
+}
+function kopVal(o, type) {
+  if (!o) return '';
+  var v = o.get();
+  if (typeof v === 'boolean') return v ? 'TRUE' : 'FALSE';
+  if (o.type === 'Time') return s7TimeTxt(v);
+  if (o.type === 'Real') return nf(v, Math.abs(v) < 10 ? 3 : 1);
+  return String(v);
+}
+function kopDrawNet(svg, net, ni) {
+  svg.innerHTML = '';
+  var mon = s7MonOn(), md = mon ? (APP.s7.mon[ni] || { cell: {}, node: {} }) : null;
+  var tops = [], y = 6;
+  for (var r = 0; r < net.rows; r++) { tops.push(y); y += kopRowH(net, r); }
+  var H = y + 4, W = KRAIL + net.cols * KCW + 20;
+  svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+  svg.setAttribute('width', W); svg.setAttribute('height', H);
+  var LY = function (r) { return tops[r] + 38; };
+  var G = '#2f9e44', OFF = mon ? '#1971c2' : '#333';
+  var col = function (v) { return mon ? (v ? G : OFF) : '#333'; };
+  // celdas (fondo, selección, clic)
+  for (r = 0; r < net.rows; r++) for (var c = 0; c < net.cols; c++) {
+    var sel = ni === S7UI.net && r === S7UI.r && c === S7UI.c;
+    var bg = sv('rect', { x: KRAIL + c * KCW + 1, y: tops[r] + 1, width: KCW - 2, height: kopRowH(net, r) - 2, class: 'kcell' + (sel ? ' sel' : ''), 'data-rc': r + ',' + c }, svg);
+    (function (r, c) { bg.addEventListener('pointerdown', function () { S7UI.net = ni; S7UI.r = r; S7UI.c = c; s7RenderOB1(); }); bg.addEventListener('dblclick', function () { var f = $('kpOp') || document.querySelector('#s7Props input'); if (f) f.focus(); }); })(r, c);
+  }
+  // barra de alimentación izquierda
+  sv('line', { x1: KRAIL, y1: 2, x2: KRAIL, y2: H - 2, stroke: mon ? G : '#333', 'stroke-width': 4 }, svg);
+  // elementos
+  for (r = 0; r < net.rows; r++) for (c = 0; c < net.cols; c++) {
+    var e = net.cells[r + ',' + c]; if (!e) continue;
+    var m = md ? md.cell[r + ',' + c] : null;
+    kopDrawCell(svg, e, KRAIL + c * KCW, LY(r), m, col, mon);
+  }
+  // ramas verticales
+  Object.keys(net.vl).forEach(function (k) {
+    if (!net.vl[k]) return;
+    var p = k.split(','), r0 = +p[0], b = +p[1];
+    if (r0 >= net.rows - 1 || b < 1 || b > net.cols) return;
+    var on = md ? !!md.node[r0 + ',' + b] : false;
+    sv('line', { x1: KRAIL + b * KCW, y1: LY(r0), x2: KRAIL + b * KCW, y2: LY(r0 + 1), stroke: col(on), 'stroke-width': mon && on ? 3 : 2, 'pointer-events': 'none' }, svg);
+  });
+  // zonas para abrir / cerrar ramas
+  for (r = 0; r < net.rows - 1; r++) for (var b = 1; b < net.cols; b++) {
+    var zh = sv('rect', { x: KRAIL + b * KCW - 7, y: LY(r) + 6, width: 14, height: LY(r + 1) - LY(r) - 12, class: 'kvhit' + (net.vl[r + ',' + b] ? ' on' : '') }, svg);
+    sv('title', {}, zh).textContent = net.vl[r + ',' + b] ? 'Clic: quitar la unión vertical (rama)' : 'Clic: unir estas dos filas (abrir o cerrar una rama)';
+    (function (r, b) { zh.addEventListener('pointerdown', function (ev) { ev.stopPropagation(); S7UI.net = ni; net.vl[r + ',' + b] = !net.vl[r + ',' + b]; if (!net.vl[r + ',' + b]) delete net.vl[r + ',' + b]; s7RenderOB1(); }); })(r, b);
+  }
+}
+function kopDrawCell(svg, e, x0, ly, m, col, mon) {
+  var d = KOP[e.t]; if (!d) return;
+  var inn = m ? m.i : false, out = m ? m.o : false, g = sv('g', { 'pointer-events': 'none' }, svg);
+  var line = function (xa, xb, v) { sv('line', { x1: xa, y1: ly, x2: xb, y2: ly, stroke: col(v), 'stroke-width': mon && v ? 3 : 2 }, g); };
+  var txt = function (x, y, s, o) { var t = sv('text', Object.assign({ x: x, y: y, 'font-size': 11, 'text-anchor': 'middle', fill: '#24313c' }, o || {}), g); t.textContent = s; return t; };
+  var label = function (str) {
+    var oi = kopOpInfo(str);
+    txt(x0 + KCW / 2, ly - 28, oi.addr, { 'font-size': 9.5, fill: '#868e96' });
+    var t = txt(x0 + KCW / 2, ly - 15, kopShort(oi.name, 18), { 'font-weight': 700, fill: oi.bad ? '#e03131' : '#24313c' });
+    if (oi.err) sv('title', {}, t).textContent = oi.err;
+    return oi;
+  };
+  if (e.t === 'W') { line(x0, x0 + KCW, inn); return; }
+  if (d.kind === 'c' && e.t !== 'CMP') {
+    var xa = x0 + 50, xb = x0 + 80;
+    line(x0, xa, inn); line(xb, x0 + KCW, out);
+    var oi = e.t === 'NOT' ? null : label(e.op);
+    var closed = false;
+    if (m && oi && oi.o) { var bv = !!oi.o.get(); closed = e.t === 'NC' ? !bv : bv; }
+    if (e.t === 'NOT') closed = out;
+    if (mon && closed) sv('rect', { x: xa, y: ly - 11, width: xb - xa, height: 22, fill: '#b2f2bb' }, g);
+    sv('line', { x1: xa, y1: ly - 12, x2: xa, y2: ly + 12, stroke: '#24313c', 'stroke-width': 2 }, g);
+    sv('line', { x1: xb, y1: ly - 12, x2: xb, y2: ly + 12, stroke: '#24313c', 'stroke-width': 2 }, g);
+    if (e.t === 'NC') sv('line', { x1: xa + 4, y1: ly + 10, x2: xb - 4, y2: ly - 10, stroke: '#24313c', 'stroke-width': 2 }, g);
+    if (e.t === 'P' || e.t === 'N') txt((xa + xb) / 2, ly + 4, e.t, { 'font-weight': 700 });
+    if (e.t === 'NOT') txt((xa + xb) / 2, ly + 4, 'NOT', { 'font-size': 9.5, 'font-weight': 700 });
+    return;
+  }
+  if (d.kind === 'coil') {
+    var ca = x0 + 52, cb = x0 + 78;
+    line(x0, ca, inn); line(cb, x0 + KCW, out);
+    var oi2 = label(e.op);
+    var st = m && oi2.o ? !!oi2.o.get() : false;
+    if (mon && st) sv('ellipse', { cx: (ca + cb) / 2, cy: ly, rx: 12, ry: 11, fill: '#b2f2bb' }, g);
+    sv('path', { d: 'M' + (ca + 6) + ' ' + (ly - 12) + ' Q' + (ca - 2) + ' ' + ly + ' ' + (ca + 6) + ' ' + (ly + 12), fill: 'none', stroke: '#24313c', 'stroke-width': 2 }, g);
+    sv('path', { d: 'M' + (cb - 6) + ' ' + (ly - 12) + ' Q' + (cb + 2) + ' ' + ly + ' ' + (cb - 6) + ' ' + (ly + 12), fill: 'none', stroke: '#24313c', 'stroke-width': 2 }, g);
+    var L = e.t === 'S' ? 'S' : e.t === 'R' ? 'R' : e.t === 'NCOIL' ? '/' : '';
+    if (L) txt((ca + cb) / 2, ly + 4, L, { 'font-weight': 700 });
+    return;
+  }
+  if (e.t === 'CMP') {
+    line(x0, x0 + 36, inn); line(x0 + 94, x0 + KCW, out);
+    var oa = label(e.p && e.p.IN1);
+    sv('rect', { x: x0 + 36, y: ly - 12, width: 58, height: 34, fill: '#fff', stroke: '#24313c', 'stroke-width': 1.5 }, g);
+    txt(x0 + 65, ly + 2, (e.op || '=='), { 'font-weight': 700, 'font-size': 13 });
+    txt(x0 + 65, ly + 16, e.dt || 'Int', { 'font-size': 9.5, fill: '#495057' });
+    var ob = kopOpInfo(e.p && e.p.IN2);
+    var t2 = txt(x0 + KCW / 2, ly + 36, kopShort(ob.name, 18), { 'font-weight': 700, fill: ob.bad ? '#e03131' : '#24313c' });
+    if (ob.err) sv('title', {}, t2).textContent = ob.err;
+    txt(x0 + KCW / 2, ly + 48, ob.addr, { 'font-size': 9.5, fill: '#868e96' });
+    if (mon) {
+      if (oa.o && !oa.o.isConst) txt(x0 + 4, ly - 4, kopVal(oa.o), { 'text-anchor': 'start', fill: '#2b8a3e', 'font-size': 9.5 });
+      if (ob.o && !ob.o.isConst) txt(x0 + 4, ly + 30, kopVal(ob.o), { 'text-anchor': 'start', fill: '#2b8a3e', 'font-size': 9.5 });
+    }
+    return;
+  }
+  // cuadros
+  var bx = x0 + 12, bw = KCW - 24, bh = 32 + 15 * d.par.length + 4;
+  line(x0, bx, inn); line(bx + bw, x0 + KCW, out);
+  if (d.tim || d.cnt) { var it = txt(x0 + KCW / 2, ly - 18, kopShort('"' + (e.inst || '??') + '"', 20), { 'font-size': 10, fill: e.inst ? '#24313c' : '#e03131' }); sv('title', {}, it).textContent = 'DB de instancia'; }
+  if (d.ff) label(e.op);
+  sv('rect', { x: bx, y: ly - 12, width: bw, height: bh, fill: '#fff', stroke: '#24313c', 'stroke-width': 1.5, rx: 2 }, g);
+  txt(x0 + KCW / 2, ly + 1, e.t, { 'font-weight': 700 });
+  var sub = d.tim ? 'Time' : d.cnt ? 'Int' : e.t === 'NORM_X' ? (e.dt || 'Int') + ' to Real' : e.t === 'SCALE_X' ? 'Real to ' + (e.dt || 'Int') : d.dt ? (e.dt || 'Int') : '';
+  if (sub) txt(x0 + KCW / 2, ly + 13, sub, { 'font-size': 9, fill: '#495057' });
+  var inLbl = d.tim ? 'IN' : e.t === 'CTU' ? 'CU' : e.t === 'CTD' ? 'CD' : d.ff ? (e.t === 'SR' ? 'S' : 'R') : 'EN';
+  var outLbl = d.tim || d.cnt || d.ff ? 'Q' : 'ENO';
+  txt(bx + 3, ly - 2, inLbl, { 'text-anchor': 'start', 'font-size': 8.5, fill: '#868e96' });
+  txt(bx + bw - 3, ly - 2, outLbl, { 'text-anchor': 'end', 'font-size': 8.5, fill: '#868e96' });
+  d.par.forEach(function (pp, k) {
+    var yy = ly + 29 + 15 * k, v = e.p ? e.p[pp[0]] : '';
+    txt(bx + 3, yy, pp[0], { 'text-anchor': 'start', 'font-size': 9, fill: '#495057', 'font-weight': 700 });
+    if ((v === undefined || v === '') && pp[2] === 'out' && (d.tim || d.cnt)) { txt(bx + bw - 3, yy, '…', { 'text-anchor': 'end', 'font-size': 9.5, fill: '#adb5bd' }); return; }
+    var oi = kopOpInfo(v), shown = oi.name.replace(/^"|"$/g, '');
+    var maxc = pp[0].length > 3 ? 11 : 14;
+    if (mon && oi.o && !oi.o.isConst) { var vv = kopVal(oi.o); shown = kopShort(shown, Math.max(3, maxc - vv.length - 1)) + '=' + vv; }
+    var t = txt(bx + bw - 3, yy, kopShort(shown, maxc + 2), { 'text-anchor': 'end', 'font-size': 9.5, fill: oi.bad ? '#e03131' : (mon && oi.o && !oi.o.isConst ? '#2b8a3e' : '#24313c') });
+    sv('title', {}, t).textContent = oi.name + (oi.addr ? ' ' + oi.addr : '') + (oi.err ? ' · ' + oi.err : '');
+  });
+  if (mon && (d.tim || d.cnt) && e.inst && APP.s7.inst[e.inst]) {
+    var s = APP.s7.inst[e.inst];
+    txt(x0 + KCW / 2, ly + bh, d.tim ? 'ET ' + s7TimeTxt(s.ET) : 'CV ' + s.CV, { 'font-size': 9.5, fill: '#2b8a3e', 'font-weight': 700 });
+  }
+}
+
+// ------------------ edición ------------------
+function kopNet() { return APP.s7.prog.nets[S7UI.net]; }
+function kopPlace(t) {
+  var net = kopNet(); if (!net) return;
+  var d = KOP[t], r = S7UI.r, c = S7UI.c, old = net.cells[r + ',' + c];
+  if (d.kind === 'coil') {
+    // como en TIA Portal, las bobinas van al final de la fila; se rellena con hilo hasta ellas
+    var last = net.cols - 1, lastOcc = -1;
+    for (var k = 0; k < last; k++) if (net.cells[r + ',' + k]) lastOcc = k;
+    if (lastOcc >= 0) for (k = lastOcc + 1; k < last; k++) if (!net.cells[r + ',' + k]) net.cells[r + ',' + k] = { t: 'W' };
+    c = last; old = net.cells[r + ',' + last];
+  }
+  var cell = { t: t };
+  if (!d.noOp && !d.par) cell.op = old && old.op !== undefined && !KOP[old.t].par ? old.op : '';
+  if (d.ff) { cell.op = old && old.op && !KOP[old.t].par ? old.op : ''; }
+  if (d.tim) { cell.inst = APP.s7.newInst('tim'); cell.p = { PT: 'T#1s', ET: '' }; }
+  if (d.cnt) { cell.inst = APP.s7.newInst('cnt'); cell.p = t === 'CTU' ? { R: '', PV: '10', CV: '' } : { LD: '', PV: '10', CV: '' }; }
+  if (t === 'CMP') { cell.op = '=='; cell.dt = 'Int'; cell.p = { IN1: '', IN2: '' }; }
+  if (t === 'MOVE') cell.p = { IN: '', OUT1: '' };
+  if (d.dt) { cell.dt = 'Int'; cell.p = { IN1: '', IN2: '', OUT: '' }; }
+  if (t === 'NORM_X') { cell.dt = 'Int'; cell.p = { MIN: '0', VALUE: '', MAX: '27648', OUT: '' }; }
+  if (t === 'SCALE_X') { cell.dt = 'Int'; cell.p = { MIN: '0', VALUE: '', MAX: '100', OUT: '' }; }
+  if (t === 'SR') cell.p = { R1: '' };
+  if (t === 'RS') cell.p = { S1: '' };
+  net.cells[r + ',' + c] = cell;
+  S7UI.c = c;
+  s7RenderOB1();
+  var f = $('kpOp') || document.querySelector('#s7Props input');
+  if (f && t !== 'W' && t !== 'NOT') f.focus();
+}
+function kopDelete() { var net = kopNet(); if (!net) return; delete net.cells[S7UI.r + ',' + S7UI.c]; s7RenderOB1(); }
+function kopToggleVl(b) {
+  var net = kopNet(); if (!net) return;
+  if (S7UI.r >= net.rows - 1) { toast('La rama une la fila seleccionada con la de abajo: añade una fila (+ fila) o selecciona una fila superior.'); return; }
+  if (b < 1 || b >= net.cols) { toast('No se puede poner una rama junto a la barra de la izquierda ni a la derecha del todo.'); return; }
+  var k = S7UI.r + ',' + b;
+  if (net.vl[k]) delete net.vl[k]; else net.vl[k] = true;
+  s7RenderOB1();
+}
+function kopDelRow(net) {
+  if (net.rows <= 1) return;
+  var r = Math.min(S7UI.r, net.rows - 1), cells = {}, vl = {};
+  Object.keys(net.cells).forEach(function (k) { var p = k.split(','), rr = +p[0]; if (rr === r) return; cells[(rr > r ? rr - 1 : rr) + ',' + p[1]] = net.cells[k]; });
+  Object.keys(net.vl).forEach(function (k) { var p = k.split(','), rr = +p[0]; if (rr === r || (rr === r - 1 && r === net.rows - 1)) return; vl[(rr > r ? rr - 1 : rr) + ',' + p[1]] = true; });
+  net.cells = cells; net.vl = vl; net.rows--; S7UI.r = Math.min(S7UI.r, net.rows - 1);
+}
+function kopDelCol(net) {
+  if (net.cols <= 2) return;
+  var c = Math.min(S7UI.c, net.cols - 1), cells = {}, vl = {};
+  Object.keys(net.cells).forEach(function (k) { var p = k.split(','), cc = +p[1]; if (cc === c) return; cells[p[0] + ',' + (cc > c ? cc - 1 : cc)] = net.cells[k]; });
+  Object.keys(net.vl).forEach(function (k) { var p = k.split(','), b = +p[1]; if (b === c + 1) return; vl[p[0] + ',' + (b > c + 1 ? b - 1 : b)] = true; });
+  net.cells = cells; net.vl = vl; net.cols--; S7UI.c = Math.min(S7UI.c, net.cols - 1);
+}
+
+// Panel de propiedades del elemento seleccionado
+function kopProps() {
+  var box = $('s7Props'), net = kopNet();
+  if (!net) { box.innerHTML = ''; return; }
+  var e = net.cells[S7UI.r + ',' + S7UI.c];
+  var where = '<div class="small">Segmento ' + (S7UI.net + 1) + ' · fila ' + (S7UI.r + 1) + ' · columna ' + (S7UI.c + 1) + '</div>';
+  if (!e) { box.innerHTML = where + '<p class="small">Celda vacía. Elige una instrucción arriba (o Mayús+F2 contacto NA, Mayús+F3 NC, Mayús+F7 bobina). Las bobinas se colocan al final de la fila.</p>'; return; }
+  var d = KOP[e.t], html = where + '<div class="kp-t"><b>' + esc(e.t) + '</b> · ' + esc(d.txt) + '</div>';
+  var fld = function (id, lbl, val, ph) { return '<label class="kp-f">' + esc(lbl) + '<input id="' + id + '" list="s7TagList" value="' + esc(val || '') + '" placeholder="' + esc(ph || '') + '" autocomplete="off"></label>'; };
+  if ((d.kind === 'c' || d.kind === 'coil') && !d.noOp && e.t !== 'CMP') html += fld('kpOp', 'Operando', e.op, '"Nombre" o %I0.0');
+  if (d.ff) html += fld('kpOp', 'Bit del biestable', e.op, '"Nombre" o %M0.0');
+  if (d.tim || d.cnt) html += '<label class="kp-f">DB de instancia<input id="kpInst" value="' + esc(e.inst || '') + '"></label>';
+  if (e.t === 'CMP') html += '<label class="kp-f">Comparación<select id="kpCmp">' + CMP_OPS.map(function (o) { return '<option' + (o === e.op ? ' selected' : '') + '>' + o + '</option>'; }).join('') + '</select></label>';
+  if (e.t === 'CMP' || d.dt || e.t === 'NORM_X' || e.t === 'SCALE_X') {
+    var lab = e.t === 'NORM_X' ? 'Tipo de VALUE' : e.t === 'SCALE_X' ? 'Tipo de OUT' : 'Tipo de datos';
+    html += '<label class="kp-f">' + lab + '<select id="kpDt">' + ['Int', 'DInt', 'Real'].map(function (o) { return '<option' + (o === (e.dt || 'Int') ? ' selected' : '') + '>' + o + '</option>'; }).join('') + '</select></label>';
+  }
+  (d.par || []).forEach(function (pp) { html += fld('kpP_' + pp[0], pp[0] + (pp[2] === 'out' ? ' (salida' + ((d.tim || d.cnt) ? ', opcional' : '') + ')' : ''), e.p ? e.p[pp[0]] : '', pp[1] === 'time' ? 'T#5s' : pp[1] === 'bool' ? '"Nombre" o %M0.0' : pp[2] === 'out' ? '"Variable"' : 'valor o "Variable"'); });
+  var hints = {
+    NO: 'Deja pasar la corriente cuando el operando vale 1. Con un pulsador NC cableado (como el paro), el operando vale 1 sin pulsar: en el programa se usa contacto NA.',
+    NC: 'Deja pasar la corriente cuando el operando vale 0.',
+    P: 'Un solo ciclo a 1 cuando el operando pasa de 0 a 1 (el simulador guarda la marca de flanco por ti).',
+    TON: 'Q se activa cuando IN lleva PT seguido a 1. Si IN cae, se reinicia.',
+    TOF: 'Q se activa con IN y se mantiene PT después de que IN caiga.',
+    TP: 'Con un flanco en IN da un impulso de duración PT.',
+    CMP: 'Deja pasar la corriente si se cumple IN1 (op) IN2.',
+    NORM_X: 'OUT = (VALUE − MIN) / (MAX − MIN). Para una AI de 0…10 V: MIN 0, MAX 27648.',
+    SCALE_X: 'OUT = VALUE · (MAX − MIN) + MIN. Va detrás de NORM_X.',
+    SR: 'S (entrada de corriente) activa el bit; R1 lo desactiva y tiene prioridad.',
+    RS: 'R (entrada de corriente) desactiva el bit; S1 lo activa y tiene prioridad.',
+    COIL: 'Escribe el resultado lógico en el operando en cada ciclo. Evita usar la misma bobina en dos segmentos: gana el último.'
+  };
+  if (hints[e.t]) html += '<p class="small">' + esc(hints[e.t]) + '</p>';
+  box.innerHTML = html;
+  var redraw = function () { var g = $('ksvg' + S7UI.net); if (g) kopDrawNet(g, net, S7UI.net); };
+  var bind = function (id, fn) { var el = $(id); if (el) { el.addEventListener('input', function () { fn(el.value); redraw(); }); el.addEventListener('change', function () { fn(el.value); redraw(); }); } };
+  bind('kpOp', function (v) { e.op = v; });
+  bind('kpInst', function (v) { e.inst = v.trim(); });
+  bind('kpCmp', function (v) { e.op = v; });
+  bind('kpDt', function (v) { e.dt = v; });
+  (d.par || []).forEach(function (pp) { bind('kpP_' + pp[0], function (v) { e.p = e.p || {}; e.p[pp[0]] = v; }); });
+  // lista de variables para autocompletar
+  var dl = $('s7TagList'), opts = '';
+  APP.s7.prog.tags.forEach(function (t) { opts += '<option value="&quot;' + esc(t.name) + '&quot;">' + esc(t.addr + ' · ' + t.type) + '</option>'; });
+  Object.keys(s7Insts(APP.s7.prog)).forEach(function (n) { opts += '<option value="&quot;' + esc(n) + '&quot;.Q">DB instancia</option>'; });
+  dl.innerHTML = opts;
+}
+
+// ------------------ tabla de variables ------------------
+function s7RenderTags() {
+  var tb = $('s7TagTbl').querySelector('tbody'), tags = APP.s7.prog.tags;
+  tb.innerHTML = '';
+  tags.forEach(function (t, i) {
+    var tr = h('tr');
+    var mk = function (html) { var td = h('td', null, html); tr.appendChild(td); return td; };
+    var inName = h('input', { value: t.name }); inName.oninput = function () { t.name = inName.value.trim(); s7TagErrs(); };
+    mk('').appendChild(inName);
+    var selT = h('select', null, S7_TYPES.map(function (x) { return '<option' + (x === t.type ? ' selected' : '') + '>' + x + '</option>'; }).join(''));
+    selT.onchange = function () { t.type = selT.value; s7TagErrs(); };
+    mk('').appendChild(selT);
+    var inA = h('input', { value: t.addr, cls: 'mono' }); inA.oninput = function () { var a = s7ParseAddr(inA.value); t.addr = a ? s7AddrTxt(a) : inA.value; s7TagErrs(); }; inA.onblur = function () { inA.value = t.addr; };
+    mk('').appendChild(inA);
+    var inC = h('input', { value: t.comment || '' }); inC.oninput = function () { t.comment = inC.value; };
+    mk('').appendChild(inC);
+    var tdv = mk(''); tdv.id = 's7tv' + i; tdv.className = 'mono';
+    var tdm = mk('');
+    var a = s7ParseAddr(t.addr);
+    if (a && a.area !== 'I') {
+      if (t.type === 'Bool') { var bt = h('button', { cls: 'mini' }, 'Forzar 1/0'); bt.title = 'Modificar el valor en la CPU (como en la tabla de observación)'; bt.onclick = function () { APP.s7.writeTag(t.name, !APP.s7.readTag(t.name)); }; tdm.appendChild(bt); }
+      else { var ni = h('input', { cls: 'mono', placeholder: 'valor ⏎', style: 'width:70px' }); ni.onkeydown = function (ev) { if (ev.key === 'Enter') { var v = t.type === 'Time' ? s7Time(ni.value) : +ni.value.replace(',', '.'); if (v !== null && !isNaN(v)) APP.s7.writeTag(t.name, v); ni.value = ''; } }; tdm.appendChild(ni); }
+    }
+    var del = h('button', { cls: 'mini warn' }, '×'); del.title = 'Borrar variable'; del.onclick = function () { tags.splice(i, 1); s7RenderTags(); };
+    mk('').appendChild(del);
+    tb.appendChild(tr);
+  });
+  s7TagErrs(); s7TagValues();
+}
+function s7TagErrs() { var e = APP.s7.checkTags(APP.s7.prog); $('s7TagErr').innerHTML = e.length ? e.map(function (x) { return '<div>✖ ' + esc(x) + '</div>'; }).join('') : '<div class="small">Sin errores en la tabla.</div>'; }
+function s7TagValues() {
+  APP.s7.prog.tags.forEach(function (t, i) {
+    var td = $('s7tv' + i); if (!td) return;
+    var v = APP.s7.readTag(t.name);
+    td.textContent = v === null ? '—' : typeof v === 'boolean' ? (v ? 'TRUE' : 'FALSE') : t.type === 'Time' ? s7TimeTxt(v) : t.type === 'Real' ? nf(v, 3) : String(v);
+    td.classList.toggle('on', v === true);
+  });
+}
+
+// ------------------ HMI ------------------
+function s7RenderHMI() {
+  var tb = $('hmiTbl').querySelector('tbody'), list = APP.s7.hmi;
+  tb.innerHTML = '';
+  var TT = { btn: 'Botón', lamp: 'Piloto', up: 'Flecha ↑ (animada)', down: 'Flecha ↓ (animada)', num: 'Valor numérico', bar: 'Barra', text: 'Texto' };
+  list.forEach(function (o, i) {
+    var tr = h('tr', { cls: i === S7UI.hmiSel ? 'sel' : '' });
+    tr.onclick = function () { S7UI.hmiSel = i; };
+    var cell = function (node) { var td = h('td'); td.appendChild(node); tr.appendChild(td); return node; };
+    var st = cell(h('select', null, Object.keys(TT).map(function (k) { return '<option value="' + k + '"' + (k === o.t ? ' selected' : '') + '>' + TT[k] + '</option>'; }).join('')));
+    st.onchange = function () { o.t = st.value; };
+    var it = cell(h('input', { value: o.txt || '' })); it.oninput = function () { o.txt = it.value; };
+    var tg = cell(h('input', { value: o.tag || '', list: 's7TagList2', placeholder: 'variable' })); tg.oninput = function () { o.tag = tg.value.replace(/"/g, '').trim(); };
+    ['x', 'y', 'w', 'h'].forEach(function (k) { var n = cell(h('input', { type: 'number', value: o[k], style: 'width:58px' })); n.oninput = function () { o[k] = +n.value || 0; }; });
+    var ex = cell(h('input', { value: o.t === 'bar' ? (o.max || 100) : (o.unit || ''), style: 'width:60px', placeholder: o.t === 'bar' ? 'máx.' : 'unidad' })); ex.oninput = function () { if (o.t === 'bar') o.max = +ex.value || 100; else o.unit = ex.value; };
+    var cc = cell(h('input', { type: 'color', value: o.col || '#1c7ed6' })); cc.oninput = function () { o.col = cc.value; };
+    var del = cell(h('button', { cls: 'mini warn' }, '×')); del.onclick = function () { list.splice(i, 1); s7RenderHMI(); };
+    tb.appendChild(tr);
+  });
+  $('s7TagList2').innerHTML = APP.s7.prog.tags.map(function (t) { return '<option value="' + esc(t.name) + '">'; }).join('');
+  hmiRender($('hmiPrevG'), list, true);
+}
+function hmiSvgPt(svg, ev) { var pt = svg.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY; return pt.matrixTransform(svg.getScreenCTM().inverse()); }
+var HMI = { pressed: null };
+function hmiPress(x, y) {
+  var list = APP.s7.hmi || [];
+  for (var i = list.length - 1; i >= 0; i--) {
+    var o = list[i];
+    if (o.t === 'btn' && x >= o.x && x <= o.x + o.w && y >= o.y && y <= o.y + o.h) {
+      HMI.pressed = o;
+      if (!APP.circ.comps.some(function (c) { return c.type === 's7'; })) toast('La HMI no tiene PLC con el que comunicar: añade el S7-1200 en la mesa.');
+      else if (!APP.s7.writeTag(o.tag, true)) toast('El botón «' + (o.txt || '') + '» tiene una variable que no existe en el PLC cargado: ' + (o.tag || '(vacía)'));
+      return;
+    }
+  }
+}
+function hmiRelease() { if (HMI.pressed) { APP.s7.writeTag(HMI.pressed.tag, false); HMI.pressed = null; } }
+function hmiRender(g, list, edit) {
+  if (!g) return;
+  g.innerHTML = '';
+  sv('rect', { x: 0, y: 0, width: 800, height: 480, fill: '#e9ecef' }, g);
+  var online = APP.circ.comps.some(function (c) { return c.type === 's7'; });
+  (list || []).forEach(function (o, i) {
+    var v = online ? APP.s7.readTag(o.tag) : null, on = v === true || (typeof v === 'number' && v !== 0);
+    var col = o.col || '#1c7ed6';
+    var T = function (x, y, s, sz, fill, anchor, w) { var t = sv('text', { x: x, y: y, 'font-size': sz, fill: fill || '#212529', 'text-anchor': anchor || 'middle', 'font-weight': w || 700 }, g); t.textContent = s; return t; };
+    switch (o.t) {
+      case 'btn':
+        var pr = HMI.pressed === o;
+        sv('rect', { x: o.x, y: o.y + (pr ? 3 : 0), width: o.w, height: o.h, rx: 8, fill: col, stroke: '#212529', 'stroke-width': 2, filter: pr ? '' : 'drop-shadow(0 3px 2px rgba(0,0,0,.35))', opacity: pr ? 0.8 : 1 }, g);
+        T(o.x + o.w / 2, o.y + o.h / 2 + 10 + (pr ? 3 : 0), o.txt || '', Math.min(30, o.h * 0.4), '#fff');
+        break;
+      case 'lamp':
+        var rr = Math.min(o.h, o.w) / 2 - 3;
+        sv('circle', { cx: o.x + rr + 3, cy: o.y + o.h / 2, r: rr, fill: on ? col : '#ced4da', stroke: '#495057', 'stroke-width': 2 }, g);
+        T(o.x + 2 * rr + 14, o.y + o.h / 2 + 8, o.txt || '', Math.min(26, o.h * 0.5), '#212529', 'start');
+        break;
+      case 'up': case 'down':
+        var cx = o.x + o.w / 2, top = o.y, bot = o.y + o.h - 26, blink = on && (Math.floor(Date.now() / 400) % 2 === 0);
+        var pts = o.t === 'up' ? [cx, top, o.x + o.w, top + (bot - top) * 0.55, cx + o.w * 0.2, top + (bot - top) * 0.55, cx + o.w * 0.2, bot, cx - o.w * 0.2, bot, cx - o.w * 0.2, top + (bot - top) * 0.55, o.x, top + (bot - top) * 0.55]
+          : [cx, bot, o.x + o.w, top + (bot - top) * 0.45, cx + o.w * 0.2, top + (bot - top) * 0.45, cx + o.w * 0.2, top, cx - o.w * 0.2, top, cx - o.w * 0.2, top + (bot - top) * 0.45, o.x, top + (bot - top) * 0.45];
+        sv('polygon', { points: pts.join(' '), fill: on ? (blink ? col : '#fff') : '#dee2e6', stroke: on ? col : '#adb5bd', 'stroke-width': 3 }, g);
+        T(cx, o.y + o.h - 4, o.txt || '', 20, on ? col : '#868e96');
+        break;
+      case 'num':
+        sv('rect', { x: o.x, y: o.y, width: o.w, height: o.h, rx: 4, fill: '#fff', stroke: '#495057', 'stroke-width': 2 }, g);
+        T(o.x + 10, o.y + 22, o.txt || '', 18, '#495057', 'start', 600);
+        T(o.x + o.w - 10, o.y + o.h - 12, (v === null ? '####' : (typeof v === 'number' ? (Math.round(v * 10) / 10).toString().replace('.', ',') : (v ? '1' : '0'))) + (o.unit ? ' ' + o.unit : ''), Math.min(40, o.h * 0.55), col, 'end');
+        break;
+      case 'bar':
+        var fr = typeof v === 'number' ? Math.max(0, Math.min(1, v / (o.max || 100))) : 0;
+        sv('rect', { x: o.x, y: o.y, width: o.w, height: o.h, fill: '#fff', stroke: '#495057', 'stroke-width': 2 }, g);
+        sv('rect', { x: o.x + 2, y: o.y + 2, width: (o.w - 4) * fr, height: o.h - 4, fill: col }, g);
+        T(o.x + o.w / 2, o.y + o.h / 2 + 7, (o.txt || '') + ' 0…' + (o.max || 100), 16, '#212529');
+        break;
+      case 'text':
+        T(o.x + o.w / 2, o.y + o.h * 0.75, o.txt || '', Math.max(12, o.h * 0.7), col);
+        break;
+    }
+    if (edit && i === S7UI.hmiSel) sv('rect', { x: o.x - 4, y: o.y - 4, width: o.w + 8, height: o.h + 8, fill: 'none', stroke: '#f08c00', 'stroke-width': 3, 'stroke-dasharray': '8 5' }, g);
+  });
+  if (!online) T2(g, 'Sin conexión con el PLC');
+  function T2(gg, s) { var t = sv('text', { x: 400, y: 470, 'font-size': 18, 'text-anchor': 'middle', fill: '#c92a2a', 'font-weight': 700 }, gg); t.textContent = s; }
+}
+
+// ------------------ ejemplo del reto ------------------
+EXAMPLES.push({
+  name: '18 · Reto montacargas: S7-1200 + HMI + V20',
+  abs: true,
+  desc: '<p>Montaje del esquema del reto. El <b>S7-1200</b> lee PP (NC, I0.0), PS1/PB1/PS2/PB2 (I0.1…I0.4), FC1 abajo (I0.5) y FC2 arriba (I0.6), y el peso en AI0 (sensor 0…10 V = 0…8000 g). Sus relés dan las órdenes al V20: Q0.0 → DI1 subir, Q0.1 → DI2 bajar, Q0.2 → DI3 (20 Hz), Q0.3 → DI4 (45 Hz). 1L recibe 24 V del V20 (borna 13), 2L de L+ para los pilotos PV (Q0.5) y PR (Q0.6). El M del PLC va a DIC y al 0 V del V20 (PNP).</p>' +
+    '<table><tr><td>P0700 / P1000</td><td>2 / 3 (bornas, frecuencias fijas)</td></tr><tr><td>P0701 / P0702</td><td>1 (ON/OFF1) / 2 (ON inverso/OFF1)</td></tr><tr><td>P0703 / P0704</td><td>15 / 16 (frecuencia fija bits 0 y 1)</td></tr><tr><td>P1016</td><td>1 (selección directa)</td></tr><tr><td>P1001 / P1002</td><td>20 Hz / 45 Hz</td></tr><tr><td>P1120 / P1121</td><td>2 s / 2 s</td></tr></table>' +
+    '<p><b>Para pensar antes de montar:</b></p><ul><li>P1120 es el tiempo de 0 Hz a P1082 (50 Hz), no a 20 Hz: con 2 s el motor llega a 20 Hz en 0,8 s, no en 2 s. Míralo en las gráficas.</li><li>La parada con rampa hace que la cabina pase de largo el final de carrera: desde 45 Hz recorre unos 0,8 m más (aquí la leva del FC mide 1 m). Prueba P1121 = 5 s y verás el choque con el tope.</li><li>Con selección directa (P1016 = 1), si Q0.2 y Q0.3 se activan a la vez las frecuencias se suman (65 Hz → limitado a 50 Hz).</li><li>El paro PP es NC: en el programa se usa con contacto NA.</li></ul>' +
+    '<p>Programa en la pestaña <b>🧩 PLC S7-1200 (KOP)</b>. «Cargar solo el cableado» deja la tabla de variables y el OB1 vacío para que lo programes tú.</p>',
+  comps: RETO_MONTACARGAS_CIRC().comps,
+  wires: RETO_MONTACARGAS_CIRC().wires,
+  params: RETO_PARAMS, cfg: { load: 'hoist', loadPct: 100, weight: 2000 },
+  s7: S7_PROG_MONTACARGAS, s7Run: true, hmi: HMI_MONTACARGAS
+});
 
 </script>
 </body>
