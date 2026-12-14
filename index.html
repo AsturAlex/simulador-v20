@@ -259,7 +259,7 @@ a.hl{color:#2f6db3}
 </head>
 <body>
 <header class="top">
-  <div class="brand"><b>Simulador SINAMICS V20</b><span class="ver">versión 10 · uso didáctico</span></div>
+  <div class="brand"><b>Simulador SINAMICS V20</b><span class="ver">versión 10.1 · uso didáctico</span></div>
   <nav class="maintabs" id="mainTabs">
     <button data-main="mesa" class="on">🛠 Mesa de trabajo</button>
     <button data-main="datos">📋 Parámetros y estado</button>
@@ -599,7 +599,6 @@ AQ0 = AI0 * 0.5 + 2         // aritmética + - * /  y comparaciones &gt; &lt; =<
   </div>
   <p class="copy">© 2026 AsturAlex. Todos los derechos reservados.</p>
 </section>
-
 
 <script>
 "use strict";
@@ -2923,10 +2922,12 @@ function S7_PROG_MONTACARGAS() {
         [0, 2, KC('NO', '"PP"')], [0, 3, KC('NC', '"HMI_Paro"')], [0, 4, KC('NC', '"FC1"')], [0, 5, KC('NC', '"Subiendo"')],
         [0, 6, KC('COIL', '"Bajando"')]
       ], ['0,1', '1,1', '0,2', '1,2', '2,2']),
-      KNET('Marcha y paso de 20 Hz a 45 Hz', '5 s a 20 Hz (los primeros segundos acelerando) y después 45 Hz', 2, [
-        [0, 0, KC('NO', '"Subiendo"')], [1, 0, KC('NO', '"Bajando"')],
-        [0, 1, KC('TON', null, { inst: 'T_Arranque', p: { PT: 'T#5s', ET: '' } })]
-      ].concat(KWIRE(0, 2, 5), KWIRE(1, 1, 5), [[0, 6, KC('COIL', '"Rapido"')], [1, 6, KC('COIL', '"Marcha"')]]), ['0,1']),
+      KNET('Tiempo a 20 Hz antes de pasar a 45 Hz', 'T1 (subida) y T2 (bajada): 5 s a 20 Hz y después 45 Hz. Las rampas las hace el V20 (P1120/P1121).', 4, [
+        [0, 0, KC('NO', '"Subiendo"')], [0, 1, KC('TON', null, { inst: 'T1', p: { PT: 'T#5s', ET: '' } })],
+        [1, 0, KC('NO', '"Bajando"')], [1, 1, KC('TON', null, { inst: 'T2', p: { PT: 'T#5s', ET: '' } })],
+        [2, 0, KC('NO', '"Subiendo"')], [3, 0, KC('NO', '"Bajando"')],
+        [0, 6, KC('COIL', '"Rapido"')], [2, 6, KC('COIL', '"Marcha"')]
+      ].concat(KWIRE(0, 2, 5), KWIRE(2, 1, 5)), ['0,2', '2,1']),
       KNET('Órdenes al V20 y pilotos', 'Q0.0 → DI1 (subir), Q0.1 → DI2 (bajar). PV verde subiendo, PR rojo bajando.', 4, [
         [0, 0, KC('NO', '"Subiendo"')], [2, 0, KC('NO', '"Bajando"')],
         [0, 6, KC('COIL', '"V20_Subir"')], [1, 6, KC('COIL', '"PV"')], [2, 6, KC('COIL', '"V20_Bajar"')], [3, 6, KC('COIL', '"PR"')]
@@ -6675,7 +6676,7 @@ EXAMPLES.push({
   abs: true,
   desc: '<p>Montaje del esquema del reto. El <b>S7-1200</b> lee PP (NC, I0.0), PS1/PB1/PS2/PB2 (I0.1…I0.4), FC1 abajo (I0.5) y FC2 arriba (I0.6), y el peso en AI0 (sensor 0…10 V = 0…8000 g). Sus relés dan las órdenes al V20: Q0.0 → DI1 subir, Q0.1 → DI2 bajar, Q0.2 → DI3 (20 Hz), Q0.3 → DI4 (45 Hz). 1L recibe 24 V del V20 (borna 13), 2L de L+ para los pilotos PV (Q0.5) y PR (Q0.6). El M del PLC va a DIC y al 0 V del V20 (PNP).</p>' +
     '<table><tr><td>P0700 / P1000</td><td>2 / 3 (bornas, frecuencias fijas)</td></tr><tr><td>P0701 / P0702</td><td>1 (ON/OFF1) / 2 (ON inverso/OFF1)</td></tr><tr><td>P0703 / P0704</td><td>15 / 16 (frecuencia fija bits 0 y 1)</td></tr><tr><td>P1016</td><td>1 (selección directa)</td></tr><tr><td>P1001 / P1002</td><td>20 Hz / 45 Hz</td></tr><tr><td>P1120 / P1121</td><td>2 s / 2 s</td></tr></table>' +
-    '<p><b>Para pensar antes de montar:</b></p><ul><li>P1120 es el tiempo de 0 Hz a P1082 (50 Hz), no a 20 Hz: con 2 s el motor llega a 20 Hz en 0,8 s, no en 2 s. Míralo en las gráficas.</li><li>La parada con rampa hace que la cabina pase de largo el final de carrera: desde 45 Hz recorre unos 0,8 m más (aquí la leva del FC mide 1 m). Prueba P1121 = 5 s y verás el choque con el tope.</li><li>Con selección directa (P1016 = 1), si Q0.2 y Q0.3 se activan a la vez las frecuencias se suman (65 Hz → limitado a 50 Hz).</li><li>El paro PP es NC: en el programa se usa con contacto NA.</li></ul>' +
+    '<p><b>Detalles que se ven en la simulación:</b></p><ul><li>Las rampas las hace el V20: P1120 = P1121 = 2 s es el tiempo de 0 a 50 Hz (P1082), así que llega a 20 Hz en unos 0,8 s y de 20 a 45 Hz tarda 1 s más. Los temporizadores T1 (subida) y T2 (bajada) de 5 s del PLC son el tiempo a 20 Hz antes de pasar a 45 Hz. Míralo en las gráficas.</li><li>La parada con rampa hace que la cabina pase de largo el final de carrera: desde 45 Hz recorre unos 0,8 m más (aquí la leva del FC mide 1 m). Prueba P1121 = 5 s y verás el choque con el tope.</li><li>Con selección directa (P1016 = 1), si Q0.2 y Q0.3 se activan a la vez las frecuencias se suman (65 Hz → limitado a 50 Hz).</li><li>El paro PP es NC: en el programa se usa con contacto NA.</li></ul>' +
     '<p>Programa en la pestaña <b>🧩 PLC S7-1200 (KOP)</b>. «Cargar solo el cableado» deja la tabla de variables y el OB1 vacío para que lo programes tú.</p>',
   comps: RETO_MONTACARGAS_CIRC().comps,
   wires: RETO_MONTACARGAS_CIRC().wires,
